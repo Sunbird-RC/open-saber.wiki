@@ -29,5 +29,19 @@ A Pipeline design pattern is envisioned to power the various Middlewares which c
 
 The Application stack could use a multitude of internal microservices/libraries for query, caches, RDF <-> RDF* <-> graph data transformation, crawling and following URIs, executing business functions, batch processing, traversal, storage, etc
 
-#### Good reads
+### Interfaces
+
+#### Property Graph Data Model
+
+[Blueprints](https://github.com/tinkerpop/blueprints/wiki) is a collection of interfaces, implementations, ouplementations, and test suites for the property graph data model. [Providers](http://tinkerpop.apache.org/providers.html) lists out graph systems which are TinkerPop-enabled. There is also a [SQLG](https://github.com/pietermartin/sqlg) project which is an implementation of TinkerPop3 on a RDBMS. The Blueprints API is now merged under [Gremlin Structure API](http://tinkerpop.apache.org/javadocs/3.3.0/core/org/apache/tinkerpop/gremlin/structure/package-tree.html).
+
+**Gremlin Structure API**
+
+![gremlin structure API](./assets/images/gremlin.structure.png)
+
+**Gremlin Traversal API**
+
+![gremlin traversal API](./assets/images/gremlin.traversal.png)
+
+## Good reads
 [https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/](https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/)
