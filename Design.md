@@ -45,3 +45,4 @@ The Application stack could use a multitude of internal microservices/libraries 
 
 ## Good reads
 [https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/](https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/)
+[Reconciliation of RDF* and Property Graphs](https://arxiv.org/abs/1409.3288)
