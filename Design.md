@@ -43,6 +43,96 @@ The Application stack could use a multitude of internal microservices/libraries 
 
 ![gremlin traversal API](./assets/images/gremlin.traversal.png)
 
+### Data Validation
+
+Since, the data model is in RDF space, the natural choice to perform validations is at the data model layer instead of the structure layer. However, the main challenge is that RDF is built on open world than a closed world definition. So, performing validation on RDF is not a 'natural' ask. As far as validations are concerned, what XML Schema is to XML, RDF Schema is NOT for RDF and is used more for supplementing than validating data.
+
+There have been attempts to perform RDF validations in order to
+- Check malformed ingestion
+- Debug generation/export of RDF data
+- Help domain modellers inform the meaning of "valid" data
+- Prompt users to fill correct data
+- Execute code on some semantic pattern
+
+```
+@prefix : <http://www.w3.org/2012/12/rdf-val/SOTA-ex#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/'> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<issue7> a :Issue , :SecurityIssue ;
+    :state :unassigned ;
+    :reportedBy <user6> , <user2> ; # only one reportedBy permitted
+    :reportedOn "2012-12-31T23:57:00"^^xsd:dateTime ;
+    :reproducedBy <user2>, <user1> ;
+    :reproducedOn "2012-11-31T23:57:00"^^xsd:dateTime ; # reproduced before being reported
+    :related <issue4>, <issue3>, <issue2> . # referenced issues not included
+
+<issue4> # a ??? - missing type arc
+    :state :unsinged ; # misspelled term in value set.
+    # :reportedBy ??? - missing required property
+    :reportedOn "2012-12-31T23:57:00"^^xsd:dateTime .
+
+<user2> a foaf:Person ;
+    foaf:givenName "Alice" ;
+    foaf:familyName "Smith" ;
+    foaf:phone <tel:+1.555.222.2222> ;
+    foaf:mbox <mailto:alice@example.com> .
+
+<user6> a foaf:Agent ; # should be foaf:Person
+    foaf:givenName "Bob" ; # foaf:familyName "???" - missing required property
+    foaf:phone <tel:+.555.222.2222> ; # malformed tel: URL
+    foaf:mbox <mailto:alice@example.com> .
+```
+ The above errors include:
+
+- missing properties,
+- missing or improper type arcs,
+- missing referents,
+- inconsistent data (issue reproduced before it was reported),
+- value not in prescribed value set.
+
+However, in RDF and OWL world, missing semantic information is acceptable, since there could always be more data than currently provided.
+
+Following are possible validation techniques which people have taken with varying results:
+- Using SPARQL
+    - This technique is very verbose and needs a thorough understanding of SPARQL, hence, not recommended for general purpose use case.
+- Defining OWL Constraints
+    - Again, extremely tedious and needing one to be an ontologist to create the right constraints
+- Resource shapes 
+    - [OSLC Resource Shapes](http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA?sortcol=table;up=#oslc_ResourceShape_Resource)
+- SPARQL Inferencing Notation (SPIN)
+    - This is essentially having a class linked to a specific SPARQL query which validates an instance of a class
+    - However, as you can see [here](https://lists.w3.org/Archives/Public/public-rdf-shapes/2014Jul/att-0002/sotaspin-text.spin.ttl) the validation rules are fairly complex to write
+    - Interesting reads are [here](http://www.w3.org/mid/53B3646D.1010305@topquadrant.com) and [example SPIN](http://lists.w3.org/Archives/Public/public-rdf-shapes/2014Jul/att-0002/sotaspin-text.spin.ttl)
+- Specialised grammar
+    - ShEx, inspired from https://en.wikipedia.org/wiki/RELAX_NG seems like a good alternative.
+    - [ShEx semantics](http://shex.io/shex-semantics-20170327/)
+- Others
+    -   EyeBall, however it has just fizzled out. I could not find a maintained public artifact well integrating into modern build systems (Maven, etc.)
+
+After going through all the relevant docs, it feels that a declarative layer like ShEx should be a good choice for general purpose validation. However, for validation, a strategy pattern could be used to use other validation strategies, if someone wishes to use SPIN, etc.
+    
+
 ## Good reads
-[https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/](https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/)
+
+### RDF
+
+[RDF Primer](https://www.w3.org/TR/rdf11-primer/)
+[Attempts to validate RDF](https://www.w3.org/2012/12/rdf-val/SOTA)
+
+### Saving RDF
+
+[Triple stores vs Labelled Property Graph](https://neo4j.com/blog/rdf-triple-store-vs-labeled-property-graph-difference/)
+
 [Reconciliation of RDF* and Property Graphs](https://arxiv.org/abs/1409.3288)
+
+
+### Shape Expressions (ShEx) for RDF data validations
+
+> ShEx is designed to fill a long-recognized gap in Semantic Web technology. The Resource Description Framework language (RDF), and the more expressive Web Ontology Language (OWL), were designed for making statements about things "in the world" or, more precisely, about things in a conceptual caricature of the world. Things in that caricature may include anything from people, books, abstract ideas, and Web pages to planets or refrigerators. By design, RDF and OWL were optimized for aggregating information from multiple sources and for processing incomplete information. If a model in OWL says that a person has two biological parents, and only one parent is described in a given graph, an OWL processor will not report a mismatch between the model and the graph because the second parent is assumed to exist even if it is not described in the data. In other words, the graph could describe the second parent if more triples were supplied. In logic, this is called the "open world assumption".
+
+quoting [ShEx Primer](http://shexspec.github.io/primer)
+
+[IBM's position on RDF Validation in 2014](https://lists.w3.org/Archives/Public/public-rdf-shapes/2014Jul/0246.html)
+
+[StarDog doing RDF validation](https://gist.github.com/evren/5612900#file-sota-example-out) - But StarDog is a commercial product, alas!
