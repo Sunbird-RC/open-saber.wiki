@@ -136,3 +136,6 @@ quoting [ShEx Primer](http://shexspec.github.io/primer)
 [IBM's position on RDF Validation in 2014](https://lists.w3.org/Archives/Public/public-rdf-shapes/2014Jul/0246.html)
 
 [StarDog doing RDF validation](https://gist.github.com/evren/5612900#file-sota-example-out) - But StarDog is a commercial product, alas!
+
+### Tools
+[Semantic Web Tools](https://www.w3.org/2001/sw/wiki/SemanticWebTools)
