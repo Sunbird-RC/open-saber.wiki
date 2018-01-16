@@ -113,6 +113,16 @@ Following are possible validation techniques which people have taken with varyin
 After going through all the relevant docs, it feels that a declarative layer like ShEx should be a good choice for general purpose validation. However, for validation, a strategy pattern could be used to use other validation strategies, if someone wishes to use SPIN, etc.
     
 
+## Sample Vocabularies
+
+### School and Teacher
+
+[U-DISE based vocabulary](https://github.com/project-sunbird/open-saber/blob/master/sample/vocabulary/teacher.owl)
+
+#### What is UDISE?
+
+>U-DISE is a database of information about schools in India. The database was developed at the National University for Educational Planning and Administration. It records information such as the level of dropouts and the condition of school toilets. [Wikipedia](https://en.wikipedia.org/wiki/U-DISE)
+
 ## Good reads
 
 ### RDF
