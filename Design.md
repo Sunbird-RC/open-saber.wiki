@@ -117,7 +117,7 @@ After going through all the relevant docs, it feels that a declarative layer lik
 
 ### School and Teacher
 
-[U-DISE based vocabulary](https://github.com/project-sunbird/open-saber/blob/master/sample/vocabulary/teacher.owl)
+[U-DISE based RDF vocabulary](https://github.com/project-sunbird/open-saber/blob/master/sample/vocabulary/teacher.owl) translating from http://dise.in/Downloads/GuidelinesforfillingDCF2014-15.pdf
 
 #### What is UDISE?
 
