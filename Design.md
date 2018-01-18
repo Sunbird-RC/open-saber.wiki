@@ -123,6 +123,96 @@ After going through all the relevant docs, it feels that a declarative layer lik
 
 >U-DISE is a database of information about schools in India. The database was developed at the National University for Educational Planning and Administration. It records information such as the level of dropouts and the condition of school toilets. [Wikipedia](https://en.wikipedia.org/wiki/U-DISE)
 
+## Sample Validations
+
+Following is a data file and schema file for performing validation. As you can see, it is pretty simple to define constraints for RDF data.
+
+Sample data for 2 schools - 1 rural and 1 urban:
+
+```
+@prefix sample: <http://example.com/voc/teacher/1.0.0/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#>
+
+sample:1234 a sample:School ;
+    sample:udiseNumber 23456789876 ;
+    sample:academicCalendarYearStart "2017"^^xsd:gYear ;
+    sample:academicCalendarYearEnd "2018"^^xsd:gYear ;
+    sample:schoolName "DAV Public School" ;
+    sample:area sample:AreaTypeCode-URBAN ;
+    sample:address _:urbanaddress ;
+    sample:clusterResourceCentre "some Cluster Resource" ;
+    sample:revenueBlock "some block" ;
+    sample:assemblyConstituency "Gurgaon" .
+
+_:urbanaddress a sample:IndianUrbanPostalAddress ;
+    sample:mohalla "Sector 14" ;
+    sample:wardNumber "456" ;
+    sample:municipality "MCG" ;
+    sample:city "Gurgaon" ;
+    sample:pinCode 122001 ;
+    sample:district "Gurgaon" .
+
+sample:1235 a sample:School ;
+    sample:udiseNumber 11111111111 ;
+    sample:academicCalendarYearStart "2017"^^xsd:gYear ;
+    sample:academicCalendarYearEnd "2018"^^xsd:gYear ;
+    sample:schoolName "ARARIA Gov School" ;
+    sample:area sample:AreaTypeCode-RURAL ;
+    sample:address _:ruraladdress ;
+    sample:clusterResourceCentre "some Cluster Resource" ;
+    sample:revenueBlock "some block" ;
+    sample:assemblyConstituency "ARARIA" .
+
+_:ruraladdress a sample:IndianRuralPostalAddress ;
+    sample:habitation "ARARIA" ;
+    sample:villageName "ARARIA" ;
+    sample:villagePanchayat "ARARIA BASTI" ;
+    sample:pinCode 854311 ;
+    sample:district "ARARIA" .
+
+sample:SchoolShape sh:targetNode sample:1234 .
+sample:AddressShape sh:targetNode _:urbanaddress .
+sample:AddressShape sh:targetNode _:ruraladdress .
+```
+
+Schema file for validating data:
+
+```
+PREFIX sample: <http://example.com/voc/teacher/1.0.0/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX ex: <http://ex.example/#>
+
+sample:isAYear xsd:gYear
+sample:isAString xsd:string
+
+sample:SchoolShape {
+    sample:udiseNumber xsd:integer TotalDigits 11 ;
+    sample:academicCalendarYearStart @sample:isAYear ;
+    sample:academicCalendarYearEnd @sample:isAYear ;
+    sample:area [sample:AreaTypeCode-RURAL sample:AreaTypeCode-URBAN] ;
+    sample:schoolName @sample:isAString 
+}
+
+sample:AddressShape {
+    a [sample:IndianUrbanPostalAddress sample:IndianRuralPostalAddress] ;
+    (
+        sample:mohalla @sample:isAString ;
+        sample:wardNumber @sample:isAString ;
+        sample:municipality @sample:isAString ;
+        sample:city @sample:isAString 
+        |
+        sample:habitation @sample:isAString ;
+        sample:villageName @sample:isAString ;
+        sample:villagePanchayat @sample:isAString ;
+    );
+    sample:pinCode xsd:integer TotalDigits 6 ;
+    sample:district @sample:isAString
+}
+```
+
+You can check the same on an online validator at [online validator](http://shaclex.herokuapp.com/validate?schemaEmbedded=false&triggerMode=shapeMap)
+
 ## Good reads
 
 ### RDF
