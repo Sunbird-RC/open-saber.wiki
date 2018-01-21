@@ -1,4 +1,4 @@
-# OPENSABER MIDDLEWARE
+# **OPENSABER MIDDLEWARE**
 
 Opensaber middleware is an independent set of plug-able software components which handles the data that goes into the registry. The middleware will be designed to perform a number of operations such as data manipulation, validation and application of rules specific to each registry. Each functionality will be an independent component and the middleware can be customised in such a way that it could be a mix and match of any number of these components which combine to form the middleware for any registry.
 
@@ -28,12 +28,29 @@ Base classes, [BaseRequestHandler](https://github.com/project-sunbird/open-saber
 
 Similarly requests and response wrappers, [RequestWrapper](https://github.com/project-sunbird/open-saber/blob/master/registry-middleware/src/main/java/io/opensaber/registry/middleware/handler/RequestWrapper.java) and [ResponseWrapper](https://github.com/project-sunbird/open-saber/blob/master/registry-middleware/src/main/java/io/opensaber/registry/middleware/handler/ResponseWrapper.java) have been created in order to enable reading of the request and response content multiple times, since there could be no middleware or even a sequence of middlewares which will require access to read the request or the response content repeatedly.
 
-Spring interceptor is created by implementing the HandlerInterceptor interface in spring framework. This interface involves three methods - preHandle, postHandle and afterCompletion.
+Spring interceptor is created by implementing the HandlerInterceptor interface in spring framework. This interface involves three methods - preHandle, postHandle and afterCompletion. 
+
 * preHandle - This method is executed before the handler of the request is invoked, for e.g. the controller in our application.
 * postHandle - This method gets invoked after the handler invocation is complete, but before the response is rendered
 * afterCompletion - This method gets invoked after the request is completed, mostly used for cleanups
 
+Sample interceptor structure can be found below.
 
+`public class JsonldToRdfInterceptor implements HandlerInterceptor{`
+
+	@Override
+	public boolean preHandle(HttpServletRequest request,
+	  HttpServletResponse response, Object object) throws Exception {
+	}
+	@Override
+	public void postHandle(HttpServletRequest request,HttpServletResponse response,
+	  Object handler, ModelAndView modelAndView) throws Exception {	
+	}
+	@Override
+	public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
+	  Object handler, Exception ex) {
+	}	`
+`}`
 
 ## Benefits of using Interceptors
 
