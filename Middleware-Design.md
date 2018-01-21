@@ -13,7 +13,20 @@ Opensaber middleware is an independent set of plug-able software components whic
 
 ## Design
 
-Middleware is being currently designed using Interceptors in spring framework. As the name suggests, it intercepts incoming requests and outgoing responses of an application. Thus giving us a control on the data flow within the application. It provides handlers which are capable of manipulating the data within the request and response and also control the data that is sent to the view. 
+Middleware is being currently designed using Interceptors in spring framework. As the name suggests, it intercepts incoming requests and outgoing responses of an application. Thus giving us a control on the data flow within the application. It provides handlers which are capable of manipulating the data within the request and response and also control the data that is sent to the view. Base interface for the middleware is given below.
+
+`public interface BaseMiddleware {`
+  
+	public void execute(HttpServletRequest request, HttpServletResponse response) throws IOException;
+	public void next(HttpServletRequest request, HttpServletResponse response) throws IOException;
+
+`}`
+
+Each middleware we create needs to implement the execute method in the above interface which should include the functionality for the middleware .Currently since we are using interceptors in spring framework to invoke the middleware, the ordering and the chaining is handled through configuration within the framework. Is it also possible to replace this chaining mechanism with a custom chaining approach instead of the interceptor mechanism.
+
+Base classes, [BaseRequestHandler](https://github.com/project-sunbird/open-saber/blob/master/registry-middleware/src/main/java/io/opensaber/registry/middleware/handler/BaseRequestHandler.java) and [BaseResponseHandler](https://github.com/project-sunbird/open-saber/blob/master/registry-middleware/src/main/java/io/opensaber/registry/middleware/handler/BaseResponseHandler.java) have been created for handling request and response data. The middlewares created will make use of these handlers to access the request and response object, manipulate the data within them and create custom requests or responses in order to pass it to the next handler/middleware in the sequence configured. 
+
+Similarly requests and response wrappers, [RequestWrapper](https://github.com/project-sunbird/open-saber/blob/master/registry-middleware/src/main/java/io/opensaber/registry/middleware/handler/RequestWrapper.java) and [ResponseWrapper](https://github.com/project-sunbird/open-saber/blob/master/registry-middleware/src/main/java/io/opensaber/registry/middleware/handler/ResponseWrapper.java) have been created in order to enable reading of the request and response content multiple times, since there could be no middleware or even a sequence of middlewares which will require access to read the request or the response content repeatedly.
 
 Spring interceptor is created by implementing the HandlerInterceptor interface in spring framework. This interface involves three methods - preHandle, postHandle and afterCompletion.
 * preHandle - This method is executed before the handler of the request is invoked, for e.g. the controller in our application.
