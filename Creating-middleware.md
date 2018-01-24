@@ -1,6 +1,7 @@
 ## STEPS TO CREATE MIDDLEWARE
 
 1. Clone the git repository for [open-saber](https://github.com/project-sunbird/open-saber)
+
 2. Create a new maven project inside java/middleware/registry-middleware folder, with registry-middleware artifact as the parent for this project
 ```
 <parent>
