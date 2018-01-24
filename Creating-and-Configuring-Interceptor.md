@@ -1,4 +1,4 @@
-## STEPS TO CREATE INTERCEPTORS
+## STEPS TO CREATE INTERCEPTOR
 
 1. Clone the git repository for open-saber
 
@@ -10,7 +10,7 @@
 
 5. In order to use the middleware within this interceptor, we can modify the [pom.xml](https://github.com/project-sunbird/open-saber/blob/master/java/registry-interceptor/pom.xml) in this package to include the dependency
 
-## STEPS TO CONFIGURE INTERCEPTORS
+## STEPS TO CONFIGURE INTERCEPTOR
 
 1. Configuration for the interceptor can be added in [InterceptorConfiguration](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/java/io/opensaber/registry/config/InterceptorConfiguration.java) class
  
