@@ -88,6 +88,16 @@ An Owner Consent Expectation object would be generated attached to any Request w
 
 Bearer Consent assertion can be synchronous. However, Owner Consent may need an asynchronous flow. Hence, the request object should contain a callback so that the Owner Consent Workflow can call it when Consent is available or rejected with data as appropriate.
 
+## Auth Flow
 
+### via App in the same domain
+
+Following is a case where Registry is being accessed via an OAuth / OpenID Connect flow, where the IdP and App both belong to the same domain. 
+
+![Single Domain Auth](./assets/images/AuthorizationFlowSingleDomain.png)
+
+In this case the App is possibly been written to read the registry and overlay with extra domain data as an extra layer built on the Registry. However, it is important to note that the App belongs to the same domain and the implementer may decide that once a User is logged in the domain, she is also authorized to access the Registry provided the Registry supports her claim and the Registry configuration supports her Request (as per Consent mechanisms discussed above).
+
+Note that the IdP performs an OAuth Delegation and uses OpenID Connect flow to issue an ID Token and Auth token (with claims) to the App which is used by the App to (1) create a Session and (2) transfer the ID and the claim respectively to the Registry whenever an access to the Registry is required in that Session. The App needs to handle cases where the Access Token is denied by the Registry.
 
 
