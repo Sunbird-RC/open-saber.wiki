@@ -124,9 +124,17 @@ For instance, in the diagram above,
 - Owner 2 gave consent only for `d` and rejected consent for `e`
 - Field `a` and `h` did not need consent since they were not requested. So, they should also not be returned to the user.
 
+# Roles
+Roles need to be mapped internally within the Registry.
+
+# Open Items
+- How to revoke a Consent artifact? Look at Open Badge spec.
+- How to provide grant to another entity so that they may generate a Consent artifact?
+- Does the ID Token contain Role identifier?
+
 # Dependency
 
 ## Authentication
-This wiki assumes that Authentication step is over and the Current User and it's Role is available.
+This wiki assumes that Authentication step is over and the Current User and the Role information is available.
 
 [Authentication wiki](./Authentication)
