@@ -9,7 +9,7 @@ Configuring dependencies for tests.
 
 Below mentioned configuration files should be created in [src/main/resources](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources).
 
-1. **config-{profile}.properties** - Create a file config-{profile}.properties similar to config-prod.properties.sample. Replace the `profile`  keyword with an environment name that you want to deploy the application in. Sample configuration details can be found [here](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/config-prod.properties.sample).
+1. **config-{profile}.properties** - Create a property file which contains environment specific configurations for the application. Replace the `profile`  keyword in the file name with an environment name that you want to deploy the application in. Sample configuration details can be found [here](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/config-prod.properties.sample).
 
 2. **application.properties** - This file should contain the environment(profile) name that you want to deploy the application in and it should have a matching property file as mentioned above. Sample file can be found [here](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/application.properties.sample).
 
