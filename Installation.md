@@ -17,4 +17,4 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 
 4. **schema-configuration.jsonld** - This file should contain configuration for the JSON-LD schema. Further details can be found [here](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/schema-configuration.jsonld.sample).
     
-5. **frame.json** - This file can be created by referring to this [sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/frame.json.sample) which contains short-hand names, their namespaces and the the primary type used throughout the JSON-LD document that is issued into the registry.
+5. **frame.json** - This file can be created by referring to this [sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/frame.json.sample) which contains short-hand names, their namespaces and the the primary type used throughout the JSON-LD document that is issued into the registry. This file is used to frame the JSON-LD document fetched from the registry.
