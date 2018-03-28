@@ -8,7 +8,7 @@ Open Saber is a trusted data store interface for managing profile data of users 
 
 #### 1. Create 
 ```
-POST - /addEntity
+POST - /create
 ```
 
 **Request Body**
@@ -75,7 +75,7 @@ POST - /addEntity
 
 #### 2. Update 
 ```
-PUT - /entity/<id>
+PUT - /update/<id>
 ```
 
 **Request Body**
