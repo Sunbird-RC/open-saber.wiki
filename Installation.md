@@ -22,6 +22,4 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 
 ### Serving Vocabulary File
 
-**vocabulary.owl**
-
-This is the domain specific vocabulary file for the application. This file should be created in [src/main/resources/vocabulary](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources/vocabulary), so that it can be served as a static resource.
+Create a domain specific vocabulary file for the application. Sample vocabulary file can be found [here](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources/vocabulary/vocabulary.owl.sample). This file should be placed in [src/main/resources/vocabulary](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources/vocabulary), so that it can be served as a static resource.
