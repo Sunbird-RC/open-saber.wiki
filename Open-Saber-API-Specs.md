@@ -82,7 +82,7 @@ POST - /create
 This updates an existing record in the registry. Only properties of existing records and existing entities can be updated via this API. The API will generate an error response if a valid identifier (@id) for each object that is sent is not present in the database as it is attempting to update existing objects.
 
 ```
-PATCH - /entity/<id>
+PATCH - /update/<id>
 ```
 
 **Request Body**
@@ -119,6 +119,7 @@ PATCH - /entity/<id>
          ...
        }
    }
+}
 }
 ```
 **Response**
@@ -183,6 +184,65 @@ PUT - /update/<id>
        }
    }
 }
+}
+```
+**Response**
+```
+{
+  "id": //identifier , e.g. "open-saber.registry.update",
+  "ver": //version "1.0",
+  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "params": {
+    "resmsgid": "",
+    "msgid": "",
+    "err": "",
+    "status": "successful",
+    "errmsg": ""
+  },
+  "result": {              
+    ...
+  }
+}
+```
+
+
+#### 4. Delete
+
+This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. The path parameter ```id``` specifies the id of the entity to be deleted.
+
+
+```
+POST - /delete/<id> 
+```
+
+
+**Request Body**
+```
+{
+  "id": //identifier , e.g. "open-saber.registry.create",
+  "ver": //verion no., "1.0",
+  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "params": {
+    "did": "", // device UUID from which API is called
+    "key": "", // API key (dynamic)
+    "msgid": "" // unique request message id, UUID
+    },
+  "request": {
+     "@context": {
+      "rdf": //expanded RDF, e.g. "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "rdfs": //rdf lists, e.g."http://www.w3.org/2000/01/rdf-schema#",
+      "sample": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/",
+        ...
+      "xsd": //schema namespace, e.g. "http://www.w3.org/2001/XMLSchema#",
+      "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
+      },
+      "@graph": {
+       "@id": //label(identifier) of node, e.g., "sample:1234",
+       "@type": //edge of a node, e.g.,"School",
+     }
+   }
+}
+
 ```
 **Response**
 ```
