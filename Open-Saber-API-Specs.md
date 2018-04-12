@@ -208,7 +208,7 @@ PUT - /update/<id>
 
 #### 4. Delete
 
-This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. The path parameter ```id``` specifies the id of the entity to be deleted.
+This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. The path parameter ```id``` specifies the identifier of the node to be deleted.
 
 
 ```
