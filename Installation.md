@@ -12,7 +12,7 @@ mvn clean install
 
 ### 2A: Out of the box = Teacher Registry
 ```
-cd..
+cd ..
 ./configure-dependencies.sh
 mvn clean test
 ```
