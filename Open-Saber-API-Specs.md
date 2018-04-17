@@ -79,7 +79,7 @@ POST - /create
 
 #### 2. Update 
 
-This updates an existing record in the registry. Only properties of existing records and existing entities can be updated via this API. The API will generate an error response if a valid identifier (@id) for each object that is sent is not present in the database as it is attempting to update existing objects.
+This updates an existing record in the registry. Only properties of existing records can be updated via this API. The API will generate an error response if a valid identifier (@id) for the record or the nested records is not sent. These valid identifiers must be existing in database.
 
 ```
 PATCH - /update/<id>
@@ -106,14 +106,14 @@ PATCH - /update/<id>
       "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
       },
       "@graph": {
-       "@id": //label(identifier) of node, e.g., "sample:1234",
+  #### "@id": //label(identifier) of node, e.g., "sample:1234",
        "@type": //edge of a node, e.g.,"School",
        //properties that are being updated as key-val pair(s) where key is vocab-parameter 
        //and value is either literal or node. e.g:
        "schoolName": "DAV Public School",
        "district": "Gurgaon",
        "address": {
-	 "@id": //label(identifier) of node, e.g., "sample:677222f3-5f20-4ef3-ab43-56d0aa53e16f",
+    #### "@id": //label(identifier) of node, e.g., "sample:677222f3-5f20-4ef3-ab43-56d0aa53e16f",
          "@type":"IndianUrbanPostalAddress",
          "district":"Mumbai"
          ...
@@ -141,9 +141,9 @@ PATCH - /update/<id>
 }
 ```
 
-#### 3. Update
+#### 3. Upsert
 
-This adds new objects to an existing record in the registry. The API will generate an error response if a valid identifier (@id) for the main record that is sent is not present in the database.
+This adds new objects to an existing record in the registry. The API will generate an error response if a valid identifier (@id) is not present for the primary record. This identifier must be existing in the database.
 
 
 ```
@@ -153,7 +153,7 @@ PUT - /update/<id>
 **Request Body**
 ```
 {
-  "id": //identifier , e.g. "open-saber.registry.create",
+  "id": //identifier , e.g. "open-saber.registry.update",
   "ver": //verion no., "1.0",
   "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
   "params": {
@@ -171,14 +171,14 @@ PUT - /update/<id>
       "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
       },
       "@graph": {
-       "@id": //label(identifier) of node, e.g., "sample:1234",
+  #### "@id": //label(identifier) of node, e.g., "sample:1234",
        "@type": //edge of a node, e.g.,"School",
        //properties that are being updated as key-val pair(s) where key is vocab-parameter 
        //and value is either literal or node. e.g:
        "schoolName": "DAV Public School",
        "district": "Gurgaon",
        "address": {
-         "@type":"sample:IndianUrbanPostalAddress",
+         "@type":"IndianUrbanPostalAddress",
          "district":"Mumbai"
          ...
        }
@@ -208,18 +208,17 @@ PUT - /update/<id>
 
 #### 4. Delete
 
-This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. The path parameter ```id``` specifies the identifier of the node to be deleted.
-
+This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. 
 
 ```
-POST - /delete/<id> 
+POST - /delete
 ```
 
 
 **Request Body**
 ```
 {
-  "id": //identifier , e.g. "open-saber.registry.create",
+  "id": //identifier , e.g. "open-saber.registry.delete",
   "ver": //verion no., "1.0",
   "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
   "params": {
@@ -237,8 +236,8 @@ POST - /delete/<id>
       "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
       },
       "@graph": {
-       "@id": //label(identifier) of node, e.g., "sample:1234",
-       "@type": //edge of a node, e.g.,"School",
+       "@id": //label(identifier) of node, e.g., "sample:1234" which has the property to be deleted,
+       "gender": "teacher:GenderTypeCode-MALE" //property and value of the node that needs to be deleted
      }
    }
 }
@@ -247,7 +246,7 @@ POST - /delete/<id>
 **Response**
 ```
 {
-  "id": //identifier , e.g. "open-saber.registry.update",
+  "id": //identifier , e.g. "open-saber.registry.delete",
   "ver": //version "1.0",
   "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
   "params": {
