@@ -577,7 +577,7 @@ PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 #### Case 3
 
-Adding a basicProficiencyLevel to the list of basicProficiencyLevels.
+Adding a basicProficiencyLevel to the list of ```basicProficiencyLevels```.
 
 ```
 PUT - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
