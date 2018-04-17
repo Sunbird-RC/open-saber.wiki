@@ -454,7 +454,7 @@ This updates an existing record in the registry.
 
 #### Case 1
 
-Updating a few properties such as teacherCode, serialNum and teacherName in the teacher record.
+Updating a few properties such as ```teacherCode, serialNum and teacherName``` in the teacher record.
 
 ```
 PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
@@ -513,7 +513,7 @@ PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 #### Case 2
 
-Updating a few properties such as gender and highestAcademicQualification in the teacher record.
+Updating a few properties such as ```gender and highestAcademicQualification``` in the teacher record.
 
 ```
 PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
@@ -651,7 +651,7 @@ PUT - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 #### 4. Delete
 
-This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist.
+This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. In the below example, we are deleting ```teacher:SubjectCode-PHYSICS``` from the list of ```mainSubjectsTaught``` for the teacher with the identifier(```teacher:38e57c47-3bf5-4320-a94c-de1ad98c5387```).
 
 ```
 POST - /delete
