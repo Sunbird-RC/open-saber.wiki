@@ -216,11 +216,10 @@ POST - /create
 }
 ```
 
-```
 **Response**
 ```
 {
-  "id": //identifier , e.g. "open-saber.registry.delete",
+  "id": //identifier , e.g. "open-saber.registry.create",
   "ver": //version "1.0",
   "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
   "params": {
@@ -457,11 +456,11 @@ This updates an existing record in the registry.
 
 Updating a few properties such as teacherCode, serialNum and teacherName in the teacher record.
 
-**Request Body**
-
 ```
 PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 ```
+
+**Request Body**
 
 ```
 {
@@ -494,8 +493,8 @@ PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 }
 ```
 
-```
 **Response**
+
 ```
 {
   "id": //identifier , e.g. "open-saber.registry.update",
@@ -516,11 +515,11 @@ PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 Updating a few properties such as gender and highestAcademicQualification in the teacher record.
 
-**Request Body**
-
 ```
 PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 ```
+
+**Request Body**
 
 ```
 {
@@ -559,7 +558,6 @@ PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 ```
 
-```
 **Response**
 ```
 {
@@ -581,11 +579,11 @@ PATCH - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 Adding a basicProficiencyLevel to the list of basicProficiencyLevels.
 
-**Request Body**
-
 ```
 PUT - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 ```
+
+**Request Body**
 
 ```
 {
@@ -633,7 +631,6 @@ PUT - /update/38e57c47-3bf5-4320-a94c-de1ad98c5387
 
 ```
 
-```
 **Response**
 ```
 {
@@ -659,7 +656,6 @@ This can be used to remove an entity from an existing record in the database. Th
 ```
 POST - /delete
 ```
-
 
 **Request Body**
 ```
@@ -696,8 +692,8 @@ POST - /delete
 
 ```
 
-```
 **Response**
+
 ```
 {
   "id": //identifier , e.g. "open-saber.registry.update",
