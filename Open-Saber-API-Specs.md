@@ -106,14 +106,14 @@ PATCH - /update/<id>
       "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
       },
       "@graph": {
-  #### "@id": //label(identifier) of node, e.g., "sample:1234",
+       **"@id": //label(identifier) of node, e.g., "sample:1234",**
        "@type": //edge of a node, e.g.,"School",
        //properties that are being updated as key-val pair(s) where key is vocab-parameter 
        //and value is either literal or node. e.g:
        "schoolName": "DAV Public School",
        "district": "Gurgaon",
        "address": {
-    #### "@id": //label(identifier) of node, e.g., "sample:677222f3-5f20-4ef3-ab43-56d0aa53e16f",
+         **"@id": //label(identifier) of node, e.g., "sample:677222f3-5f20-4ef3-ab43-56d0aa53e16f",**
          "@type":"IndianUrbanPostalAddress",
          "district":"Mumbai"
          ...
@@ -171,7 +171,7 @@ PUT - /update/<id>
       "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
       },
       "@graph": {
-  #### "@id": //label(identifier) of node, e.g., "sample:1234",
+       **"@id": //label(identifier) of node, e.g., "sample:1234",**
        "@type": //edge of a node, e.g.,"School",
        //properties that are being updated as key-val pair(s) where key is vocab-parameter 
        //and value is either literal or node. e.g:
