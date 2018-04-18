@@ -74,7 +74,7 @@ GET - <BASE_URL>/1.0.0/38e57c47-3bf5-4320-a94c-de1ad98c5387 (IRI of the book)
 	... //response wrapper
 	"result": 
 	{
-		// context
+		... // context
 
 		"@graph": 
 		[
