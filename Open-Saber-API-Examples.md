@@ -162,7 +162,7 @@ GET - <BASE_URL>/1.0.0/38e57c47-3bf5-4320-a94c-de1ad98c5388 (IRI of the review)
 }
 ```
 
-#### Scenario 3: Updating literal properties of a book such as bookCode and title 
+#### Scenario 3: Updating literal properties of a book. For e.g. bookCode and title 
 
 
 ```
@@ -229,7 +229,28 @@ POST - <BASE_URL>/update
 }
 ```
 
-#### Scenario 6: Updating multi-valued literals of a book. For e.g. tags
+#### Scenario 6: Updating multi-valued enumerated properties of a book. For e.g. genre.
+
+```
+POST - <BASE_URL>/update
+```
+
+**Request Body**
+
+```
+
+{
+	... //request wrapper
+	"request": 
+	{
+		... //context
+		"@id": "book:38e57c47-3bf5-4320-a94c-de1ad98c5387", //identifier should point to the IRI of the book entity/node to be updated
+		"genre":["book:BookTypeCode-MYSTERY","book:BookTypeCode-DRAMA"]
+	}
+}
+```
+
+#### Scenario 7: Updating multi-valued literal properties of a book. For e.g. tags
 
 
 ```
@@ -251,7 +272,7 @@ POST - <BASE_URL>/update
 }
 ```
 
-#### Scenario 7: Adding a review to a book
+#### Scenario 8: Adding a review to a book
 
 ```
 POST - <BASE_URL>/add
@@ -279,7 +300,7 @@ POST - <BASE_URL>/add
 ```
 
 
-#### Scenario 7: Adding a genre to a book
+#### Scenario 9: Adding a genre to a book
 
 ```
 POST - <BASE_URL>/add
@@ -301,7 +322,7 @@ POST - <BASE_URL>/add
 ```
 
 
-#### Scenario 8: Adding a tag to a book
+#### Scenario 10: Adding a tag to a book
 
 
 ```
