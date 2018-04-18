@@ -84,7 +84,6 @@ This updates an existing record in the registry. Only properties of existing rec
 ```
 PATCH - /update/<id>
 ```
-Example 1
 
 **Request Body**
 ```
@@ -119,61 +118,6 @@ Example 1
          "district":"Mumbai"
          ...
        }
-   }
-}
-}
-```
-**Response**
-```
-{
-  "id": //identifier , e.g. "open-saber.registry.update",
-  "ver": //version "1.0",
-  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
-  "params": {
-    "resmsgid": "",
-    "msgid": "",
-    "err": "",
-    "status": "successful",
-    "errmsg": ""
-  },
-  "result": {              
-    ...
-  }
-}
-```
-
-Example 2
-
-**Request Body**
-```
-{
-  "id": //identifier , e.g. "open-saber.registry.update",
-  "ver": //verion no., "1.0",
-  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
-  "params": {
-    "did": "", // device UUID from which API is called
-    "key": "", // API key (dynamic)
-    "msgid": "" // unique request message id, UUID
-    },
-  "request": {
-     "@context": {
-      "rdf": //expanded RDF, e.g. "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-      "rdfs": //rdf lists, e.g."http://www.w3.org/2000/01/rdf-schema#",
-      "sample": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/",
-        ...
-      "xsd": //schema namespace, e.g. "http://www.w3.org/2001/XMLSchema#",
-      "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
-      },
-      "@graph": {
-       "@id": //label(identifier) of node, e.g., "sample:1234",
-       "@type": //edge of a node, e.g.,"School",
-       //properties that are being updated as key-val pair(s) where key is vocab-parameter 
-       //and value is either literal or node. e.g:
-       "schoolName": "DAV Public School",
-       "district": "Gurgaon",
-       "area": {
-	    "@id": "sample:AreaTypeCode-RURAL" //Updating area from urban to rural
-	}
    }
 }
 }
