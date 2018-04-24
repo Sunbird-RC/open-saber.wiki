@@ -64,7 +64,7 @@ POST - <BASE_URL>/add
 
 
 ```
-GET - <BASE_URL>/1.0.0/38e57c47-3bf5-4320-a94c-de1ad98c5387 (IRI of the book)
+GET - <BASE_URL>/38e57c47-3bf5-4320-a94c-de1ad98c5387 (IRI of the book)
 ```
 
 **Response Body**
@@ -275,71 +275,20 @@ POST - <BASE_URL>/update
 #### Scenario 8: Adding a review to a book
 
 ```
-POST - <BASE_URL>/add
+POST - <BASE_URL>/add?id=<id>&prop=<propertyName>
 ```
 
 **Request Body**
 
 ```
-
 {
 	... //request wrapper
 	"request": 
 	{
-		... //context
-		"@id": "book:38e57c47-3bf5-4320-a94c-de1ad98c5387", //identifier should point to the IRI of the book entity/node to be updated
-		"reviews":[
-		{
-			"@type": "Review",
-			"reviewComment": "Gripping and fun-filled series.",
-			"reviewerName": "Jane Doe"
-		}
-		]
+		"@type": "Review",
+		"reviewComment": "Gripping and fun-filled series.",
+		"reviewerName": "Jane Doe"
 	}
 }
 ```
 
-
-#### Scenario 9: Adding a genre to a book
-
-```
-POST - <BASE_URL>/add
-```
-
-**Request Body**
-
-```
-
-{
-	... //request wrapper
-	"request": 
-	{
-		... //context
-		"@id": "book:38e57c47-3bf5-4320-a94c-de1ad98c5387", //identifier should point to the IRI of the book entity/node to be updated
-		"genre":"BookTypeCode-FICTION"
-	}
-}
-```
-
-
-#### Scenario 10: Adding a tag to a book
-
-
-```
-POST - <BASE_URL>/add
-```
-
-**Request Body**
-
-```
-
-{
-	... //request wrapper
-	"request": 
-	{
-		... //context
-		"@id": "book:38e57c47-3bf5-4320-a94c-de1ad98c5387", //identifier should point to the IRI of the book entity/node to be updated
-		"tags":"fiction"
-	}
-}
-```
