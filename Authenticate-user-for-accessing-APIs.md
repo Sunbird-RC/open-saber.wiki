@@ -7,16 +7,18 @@
              Windows7 and above environment - Control Panel->System and Security ->Advance system settings -> Environment Variables-> New (under System Variable section)  
 
 `Step 2`: Set these key-value pairs 
+```bash
+sunbird_sso_publickey = ******
+sunbird_sso_realm=sunbird
+sunbird_sso_url=https://dev.open-sunbird.org/auth/
+sunbird_sso_username=******
+sunbird_sso_password=******
+sunbird_sso_client_id=admin-cli 
+```
 
-            sunbird_sso_publickey = ******
-            sunbird_sso_realm=sunbird
-            sunbird_sso_url=https://dev.open-sunbird.org/auth/
-            sunbird_sso_username=******
-            sunbird_sso_password=******
-            sunbird_sso_client_id=admin-cli
-
-`Step 3`: Generate access token using the following command   
- 
+`Step 3`: Generate access token using the following command    
+```bash
 curl -X POST https://dev.open-sunbird.org/auth/realms/sunbird/protocol/openid-connect/token -H 'cache-control: no-cache' -H 'content-type: application/x-www-form-urlencoded' -d 'client_id=admin-cli&username=******&password=******&grant_type=password'
+```
 
 `Step 4`: Have the value corresponding to "access_token" for accessing any API of opensaber registry.
