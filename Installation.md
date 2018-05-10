@@ -1,6 +1,16 @@
 # Installation
 
-## Step 1 - Installing the dependencies
+## Step 1 - Configure environment variables for authentication
+```
+sunbird_sso_publickey = ******
+sunbird_sso_realm=sunbird
+sunbird_sso_url=https://dev.open-sunbird.org/auth/
+sunbird_sso_username=******
+sunbird_sso_password=******
+sunbird_sso_client_id=admin-cli 
+```
+
+## Step 2 - Installing the dependencies
 
 ```
 git clone git@github.com:project-sunbird/open-saber.git
@@ -8,9 +18,9 @@ cd open-saber/java
 mvn clean install
 ```
 
-## Step 2 - Configurations
+## Step 3 - Configurations
 
-### 2A: Out of the box = Teacher Registry
+### 3A: Out of the box = Teacher Registry
 ```
 cd ..
 ./configure-dependencies.sh
@@ -18,10 +28,10 @@ mvn clean test
 ```
 This should install default configuration, which will run a Teacher Registry on your machine. This step will also run the tests.
 
-### 2B: Manual configuration (optional)
+### 3B: Manual configuration (optional)
 Edit the configuration files. Read the explanation of configuration in the section below. If you just want to try it out, then skip this section and come back to it later.
 
-## Step 3 - Running the Registry
+## Step 4 - Running the Registry
 All dependencies are now installed. A sample configuration file is also created and if you don't want to change anything, you may simply follow the following steps to start up an opensaber instance as a Teacher Registry.
 ```
 cd java/registry
@@ -29,8 +39,7 @@ mvn clean install
 docker-compose up
 ```
 
-## Step 4 - Taking Registry for a spin!
-
+## Step 5 - Taking Registry for a spin!
 
 # Understanding Configuration Files
 
