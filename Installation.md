@@ -1,5 +1,3 @@
-# Installation
-
 ## Step 1 - Configure environment variables for authentication
 ```
 sunbird_sso_publickey = ******
