@@ -3,9 +3,6 @@
 sunbird_sso_publickey = ******
 sunbird_sso_realm=sunbird
 sunbird_sso_url=https://dev.open-sunbird.org/auth/
-sunbird_sso_username=******
-sunbird_sso_password=******
-sunbird_sso_client_id=admin-cli 
 ```
 
 ## Step 2 - Installing the dependencies
