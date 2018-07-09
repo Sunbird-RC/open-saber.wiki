@@ -1,3 +1,8 @@
+## Prerequisites
+
+* Java - 8+
+
+
 ## Step 1 - Configure environment variables for authentication
 ```
 sunbird_sso_publickey = ******
@@ -15,7 +20,21 @@ sh configure-dependencies.sh
 This should install default configuration, which will configure resource files required for a Teacher Registry on your machine.
 
 ### 2B: Manual configuration (optional)
-Edit the configuration files. Read [understanding configuration files](#Understanding-Configuration-Files) in the section below. If you just want to try it out, then skip this section and come back to it later.
+Edit the configuration files or create your own custom configuration files and configure the path. Read [understanding configuration files](#Understanding-Configuration-Files) in the section below. If you just want to try it out, then skip this section and come back to it later.
+
+* **Configuring custom configuration files**
+
+	**1. Read [understanding configuration files](#Understanding-Configuration-Files) in the section below to create your own configuration files**
+
+	**2. Add environment variables pointing to the configuration files.**
+```
+	registry_config_dir=file://...
+	config_schema_file=${registry_config_dir}schema-configuration.jsonld
+	validations_create_file=${registry_config_dir}validations_create.shex
+	validations_update_file=${registry_config_dir}validations_update.shex
+	frame_file=${registry_config_dir}frame.json
+	audit_frame_file=${registry_config_dir}audit_frame.json
+```
 
 ## Step 3 - Build
 
@@ -59,6 +78,8 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 3. **schema-configuration.jsonld** - This file should contain schema level configurations. Further details can be found [schema-configuration.jsonld.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/schema-configuration.jsonld.sample).
     
 4. **frame.json** - This file is useful to frame the JSONLD output so that all the facts are nested instead of being flatly presented. This helps in readability. [frame.json.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/frame.json.sample) contains short-hand names, their namespaces and the the primary type used throughout the JSON-LD document that is issued into the registry.
+
+5. **audit_frame.json** - If audit is enabled in application.yml, this file is useful to frame the audit records so that all the facts are nested instead of being flatly presented. This helps in readability. [audit_frame.json.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/audit_frame.json.sample) contains short-hand names, and their namespaces used throughout the audit record that is issued into the registry.
 
 ### Understanding the Vocabulary File
 
