@@ -24,9 +24,9 @@ Edit the configuration files or create your own custom configuration files and c
 
 * **Configuring custom configuration files**
 
-	**1. Read [understanding configuration files](#Understanding-Configuration-Files) in the section below to create your own configuration files**
+	1. Read [understanding configuration files](#Understanding-Configuration-Files) in the section below to create your own configuration files
 
-	**2. Add environment variables pointing to the configuration files.**
+	2. Add environment variables pointing to the configuration files.
 ```
 	registry_config_dir=file://...
 	config_schema_file=${registry_config_dir}schema-configuration.jsonld
