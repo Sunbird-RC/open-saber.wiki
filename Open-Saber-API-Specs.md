@@ -82,7 +82,7 @@ POST - /create
 This updates an existing record in the registry. Only properties of existing records can be updated via this API. The API will generate an error response if a valid identifier (@id) for the record or the nested records is not sent. These valid identifiers must be existing in database.
 
 ```
-PATCH - /update/<id>
+POST - /update
 ```
 
 **Request Body**
@@ -141,13 +141,13 @@ PATCH - /update/<id>
 }
 ```
 
-#### 3. Upsert
+#### 3. Add to an existing entity
 
-This adds new objects to an existing record in the registry. The API will generate an error response if a valid identifier (@id) is not present for the primary record. This identifier must be existing in the database.
+This adds new objects to an existing record in the registry. The query parameters in the below spec specifies the id of the existing record to which this new object is added and property IRI through which this new object is connected to the existing record. The API will generate an error response if the identifier(id) is not present in the database.
 
 
 ```
-PUT - /update/<id>
+POST - /add?id=<id>&prop=<propertyName>
 ```
 
 **Request Body**
@@ -171,17 +171,9 @@ PUT - /update/<id>
       "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
       },
       "@graph": {
-       **"@id": //label(identifier) of node, e.g., "sample:1234",**
-       "@type": //edge of a node, e.g.,"School",
-       //properties that are being updated as key-val pair(s) where key is vocab-parameter 
-       //and value is either literal or node. e.g:
-       "schoolName": "DAV Public School",
-       "district": "Gurgaon",
-       "address": {
          "@type":"IndianUrbanPostalAddress",
          "district":"Mumbai"
          ...
-       }
    }
 }
 }
@@ -189,7 +181,7 @@ PUT - /update/<id>
 **Response**
 ```
 {
-  "id": //identifier , e.g. "open-saber.registry.update",
+  "id": //identifier , e.g. "open-saber.registry.add",
   "ver": //version "1.0",
   "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
   "params": {
