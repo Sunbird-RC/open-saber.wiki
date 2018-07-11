@@ -87,59 +87,61 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 
 ### Property Configurations in Detail
 
-1. **perf_monitoring_enabled** - This property is used to enable/disable performance monitoring.
+The following is a list of configuration options which can be tailored for a specific instance of Opensaber. All these properties are environment variables and hence can be configured either in .bashrc or in Windows environment properties. Most of the properties have sensible defaults.
 
-2. **registry_context_base** - Point to the primary namespace IRI that the registry is using.
+1. **perf_monitoring_enabled** - This property is used to enable/disable performance instrumentation to performance tune various APIs.
 
-3. **registry_system_base** - It is used by the application for defining a namespace for audit records.
+2. **registry_context_base** - The primary namespace IRI of the registry instance. It will default to `http://localhost:8080/`.
 
-4. **config_schema_file** - This property specifies the name of the file which contains configuration for fields that need to be encrypted. This file is in JSON-LD format.
+3. **registry_system_base** - The namespace IRI for audit records. This will default to `http://localhost:8080/opensaber`.
 
-5. **database_provider** - The database provider is specified using this property.
+4. **config_schema_file** - The fully qualified filename with the `file://` protocol prefix for configuring fields that need to be encrypted. The default filename will be `schema-configuration.jsonld` and will be loaded from the classpath. This file will be in JSON-LD format.
 
-6. **database_embedded** - It is used to indicate whether the application is using embedded database or not.
+5. **database_provider** - The storage database provider for the Opensaber instance. The default database will be NEO4J.
 
-7. **database_host** - Database host name or ip is specified using this property.
+6. **database_embedded** - Set this property to `true` to enable running an embedded Neo4J instance with Opensaber.
 
-8. **database_port** - Port used by the host to connect to the database is specified here.
+7. **database_directory** - Set this property to a directory path if an embedded Neo4J instance is used.
 
-9. **database_directory** - This property specifies the directory used by the database to store data in the system. 
+8. **database_host** - The hostname or IP of the machine on which Neo4J database is running.
 
-11. **validations_create_file** - This should point to the name of the validations file which is used for create API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+9. **database_port** - The port on which Neo4J database instance is running. It defaults to 7687 which is the default port for bolt protocol.
 
-12. **validations_update_file** - This should point to the name of the validations file which is used for update API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+10. **validations_create_file** - The fully qualified filename with the `file://` protocol prefix for validating input data for the create API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
-13. **frame_file** - It is used to specify the name of the file which is used to frame a record while reading from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+12. **validations_update_file** - The fully qualified filename with the `file://` protocol prefix for validating input data for the update API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
-14. **connection_timeout** - This property is used by the application to set the timeout for external API calls used by the application.
+13. **frame_file** - The Full qualified filename with the `file://` protocol prefix for framing a record read from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
-15. **connection_request_timeout** - This property is used by the application to set the timeout for external API calls used by the application.
+14. **connection_timeout** - Encryption service connection timeout in milliseconds.
 
-16. **read_timeout** - This property is used by the application to set the socket read timeout for external API calls used by the application.
+15. **connection_request_timeout** - Encryption service connection request timeout in milliseconds.
 
-17. **encryption_enabled** - Encryption can be enabled/disabled using this property.
+16. **read_timeout** - Encryption service socket read timeout in milliseconds.
 
-18. **encryption_base** - This specifies the base URL for encryption/decryption.
+17. **encryption_enabled** - Toggle for enabling/disabling encryption.
 
-19. **encryption_uri** - This property holds the URL which exposes the encryption service.
+18. **encryption_base** - The base URL for encryption/decryption service.
 
-20. **encryption_batch_uri** - This property holds the URL which exposes the batch encryption service.
+19. **encryption_uri** - The fully qualified URI for encrypting data.
 
-21. **decryption_uri** - This property holds the URL which exposes the decryption service.
+20. **encryption_batch_uri** - The fully qualified URL to encrypt data in batch mode.
 
-22. **decryption_batch_uri** - This property holds the URL which exposes the batch decryption service.
+21. **decryption_uri** - The fully qualified URI for decrypting data.
 
-23. **audit_enabled** - Audit can be enabled/disabled using this property.
+22. **decryption_batch_uri** - The fully qualified URL to decrypt data in batch mode.
 
-24. **audit_frame_file** - It is used to specify the name of the file which is used to frame an audit record while reading from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+23. **audit_enabled** - Toggle to enable/disable internal audit. The audit records will be stored as part of the primary database.
 
-25. **authentication_enabled** - Authentication can be enabled/disabled using this property.
+24. **audit_frame_file** - The fully qualified filename with the `file://` protocol prefix for framing an audit record read from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
-26. **sunbird_sso_publickey** - This property is used to configure the public key for authentication.
+25. **authentication_enabled** - Toggle to enable/disable authentication. The authentication is disabled by default. The default authentication provider is the Sunbird Keycloak service.
 
-27. **sunbird_sso_realm** - This property is used to configure the authentication realm.
+26. **sunbird_sso_publickey** - The public key of the Sunbird Keycloak authentication service.
 
-28. **sunbird_sso_url** - The URL for authentication is configured using this property.
+27. **sunbird_sso_realm** - The SSO realm of the Sunbird Keycloak authentication service.
+
+28. **sunbird_sso_url** - The fully qualified URL of the authentication service.
 
 
 ### Understanding the Vocabulary File
