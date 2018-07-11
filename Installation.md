@@ -4,7 +4,9 @@
 * Git
 
 
-## Step 1 - Configure environment variables for authentication
+## Step 1 - Configure environment variables for authentication (optional)
+Authentication can be enabled/disabled in the application.yml configuration file mentioned in [understanding configuration files](#Understanding-Configuration-Files) section below. The default implementation uses Sunbird's authentication which requires the below mentioned environment variables to be configured.
+
 ```
 sunbird_sso_publickey = ******
 sunbird_sso_realm=sunbird
@@ -76,11 +78,69 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 
 2. **validations_*.shex** - These file(s) should contain static and declarative validations. For further details on syntax, you can refer to the [Shape Expressions Primer(Shex Primer)](http://shex.io/shex-primer/). Two separate files are required during creation and updation of entities. An example for the validations can be found in [validation_create.shex.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/validations_create.shex.sample).
 
-3. **schema-configuration.jsonld** - This file should contain schema level configurations. Further details can be found in [schema-configuration.jsonld.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/schema-configuration.jsonld.sample).
+3. **schema-configuration.jsonlencryption_based** - This file should contain schema level configurations. Further details can be found in [schema-configuration.jsonld.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/schema-configuration.jsonld.sample).
     
 4. **frame.json** - This file is useful to frame the JSONLD output so that all the facts are nested instead of being flatly presented. This helps in readability. [frame.json.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/frame.json.sample) contains short-hand names, their namespaces and the the primary type used throughout the JSON-LD document that is issued into the registry.
 
 5. **audit_frame.json** - If audit is enabled in application.yml, this file is useful to frame the audit records so that all the facts are nested instead of being flatly presented. This helps in readability. [audit_frame.json.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/audit_frame.json.sample) contains short-hand names, and their namespaces used throughout the audit record that is issued into the registry.
+
+
+### Property Configurations in Detail
+
+1. **perf_monitoring_enabled** - This property is used to enable/disable performance monitoring.
+
+2. **registry_context_base** - Point to the primary namespace IRI that the registry is using.
+
+3. **registry_system_base** - It is used by the application for defining a namespace for audit records.
+
+4. **config_schema_file** - This property specifies the name of the file which contains configuration for fields that need to be encrypted. This file is in JSON-LD format.
+
+5. **database_provider** - The database provider is specified using this property.
+
+6. **database_embedded** - It is used to indicate whether the application is using embedded database or not.
+
+7. **database_host** - Database host name or ip is specified using this property.
+
+8. **database_port** - Port used by the host to connect to the database is specified here.
+
+9. **database_directory** - This property specifies the directory used by the database to store data in the system. 
+
+11. **validations_create_file** - This should point to the name of the validations file which is used for create API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+
+12. **validations_update_file** - This should point to the name of the validations file which is used for update API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+
+13. **frame_file** - It is used to specify the name of the file which is used to frame a record while reading from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+
+14. **connection_timeout** - This property is used by the application to set the timeout for external API calls used by the application.
+
+15. **connection_request_timeout** - This property is used by the application to set the timeout for external API calls used by the application.
+
+16. **read_timeout** - This property is used by the application to set the socket read timeout for external API calls used by the application.
+
+17. **encryption_enabled** - Encryption can be enabled/disabled using this property.
+
+18. **encryption_base** - This specifies the base URL for encryption/decryption.
+
+19. **encryption_uri** - This property holds the URL which exposes the encryption service.
+
+20. **encryption_batch_uri** - This property holds the URL which exposes the batch encryption service.
+
+21. **decryption_uri** - This property holds the URL which exposes the decryption service.
+
+22. **decryption_batch_uri** - This property holds the URL which exposes the batch decryption service.
+
+23. **audit_enabled** - Audit can be enabled/disabled using this property.
+
+24. **audit_frame_file** - It is used to specify the name of the file which is used to frame an audit record while reading from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+
+25. **authentication_enabled** - Authentication can be enabled/disabled using this property.
+
+26. **sunbird_sso_publickey** - This property is used to configure the public key for authentication.
+
+27. **sunbird_sso_realm** - This property is used to configure the authentication realm.
+
+28. **sunbird_sso_url** - The URL for authentication is configured using this property.
+
 
 ### Understanding the Vocabulary File
 
@@ -90,3 +150,5 @@ Create a domain specific vocabulary file for the application. Sample vocabulary 
 ### Testing the APIs
 
 [Open Saber API specs](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Specs) and [Open Saber API Examples](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Examples) give detailed descriptions on how to use the APIs in Registry.
+
+
