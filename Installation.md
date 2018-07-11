@@ -17,7 +17,7 @@ sunbird_sso_url=https://dev.open-sunbird.org/auth/
 
 ### 2A: Out of the box = Teacher Registry
 ```sh
-git clone git@github.com:project-sunbird/open-saber.git
+git clone https://github.com/project-sunbird/open-saber.git
 sh configure-dependencies.sh
 ```
 This should install default configuration, which will configure resource files required for a Teacher Registry on your machine.
