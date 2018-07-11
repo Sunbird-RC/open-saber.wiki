@@ -97,7 +97,7 @@ The following is a list of configuration options which can be tailored for a spe
 
 4. **config_schema_file** - The fully qualified filename with the `file://` protocol prefix for configuring fields that need to be encrypted. The default filename will be `schema-configuration.jsonld` and will be loaded from the classpath. This file will be in JSON-LD format.
 
-5. **database_provider** - The storage database provider for the Opensaber instance. The default database will be NEO4J.
+5. **database_provider** - The storage database provider for the Opensaber instance. The default database will be `NEO4J`.
 
 6. **database_embedded** - Set this property to `true` to enable running an embedded Neo4J instance with Opensaber.
 
