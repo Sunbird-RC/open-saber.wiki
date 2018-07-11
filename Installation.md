@@ -107,11 +107,11 @@ The following is a list of configuration options which can be tailored for a spe
 
 9. **database_port** - The port on which Neo4J database instance is running. It defaults to 7687 which is the default port for bolt protocol.
 
-10. **validations_create_file** - The fully qualified filename with the `file://` protocol prefix for validating input data for the create API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+10. **validations_create_file** - The fully qualified filename with the `file://` protocol prefix for validating input data for the create API. The default value will be `validations_create.shex` and will be loaded from the classpath. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
-12. **validations_update_file** - The fully qualified filename with the `file://` protocol prefix for validating input data for the update API. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+12. **validations_update_file** - The fully qualified filename with the `file://` protocol prefix for validating input data for the update API. The default value will be `validations_update.shex` and will be loaded from the classpath. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
-13. **frame_file** - The Full qualified filename with the `file://` protocol prefix for framing a record read from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+13. **frame_file** - The Full qualified filename with the `file://` protocol prefix for framing a record read from the database. The default value will be `frame.json` and will be loaded from the classpath. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
 14. **connection_timeout** - Encryption service connection timeout in milliseconds.
 
@@ -133,7 +133,7 @@ The following is a list of configuration options which can be tailored for a spe
 
 23. **audit_enabled** - Toggle to enable/disable internal audit. The audit records will be stored as part of the primary database.
 
-24. **audit_frame_file** - The fully qualified filename with the `file://` protocol prefix for framing an audit record read from the database. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
+24. **audit_frame_file** - The fully qualified filename with the `file://` protocol prefix for framing an audit record read from the database. The default value will be `audit_frame.json` and will be loaded from the classpath. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
 25. **authentication_enabled** - Toggle to enable/disable authentication. The authentication is disabled by default. The default authentication provider is the Sunbird Keycloak service.
 
