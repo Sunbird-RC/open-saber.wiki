@@ -10,7 +10,9 @@ Currently, when a record is added to the registry, it is stored in Neo4j.  Each 
 
 ### Property Based Search
 
-Property based search is performed by providing a field/property and a corresponding value to search for. The result of the search operation will include records for which this property exists and the value matches the input pattern. Search will be implemented using Gremlin traversal in Tinkerpop. In this search pattern, we will filter vertices and edges in the graph based on the property and value provided in the search input. The edge between 2 nodes decsribe the relationship between the nodes and the edge is identified by the label assigned to it. The property name provided in the search criteria can be used to filter the edge by it's label in order to search for complex nodes. The search criteria can filter vertices in the graph based on the properties of the vertices and their coreesponding values.
+Property based search is performed by providing a field/property and a corresponding value to search for. The result of the search operation will include records for which this property exists and the value matches the input pattern. Search will be implemented using Gremlin traversal in Tinkerpop. 
+
+In this search pattern, we will filter vertices and edges in the graph based on the property and value provided in the search input. The edge between 2 nodes describe the relationship between the nodes and the edge is identified by the label assigned to it. The property name provided in the search criteria can be used to filter the edge by it's label in order to search for complex nodes. The search criteria can filter vertices in the graph based on the properties of the vertices and their coreesponding values.
 
 
 ### Design
@@ -20,12 +22,12 @@ Below is the interface for search feature implementation
 ```
 public interface SearchService {
   
-	public Graph search(String field, String value);
+	public Graph search(String property, String value);
 
 }
 ```
 
-# Search API
+### Search API
 
 ```
 POST - /search
@@ -95,7 +97,7 @@ POST - /search
 ```
 
 **Response**
-
+```
 {
   "id": //identifier , e.g. "open-saber.registry.search",
   "ver": //version "1.0",
@@ -111,7 +113,7 @@ POST - /search
     ...
   ]}
 }
-
+```
 
 
 ## Search using Elasticsearch
