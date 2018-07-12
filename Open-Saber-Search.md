@@ -1,0 +1,121 @@
+# Overview
+
+Each record in Opensaber registry is uniquely identified using the id of the record which is generated using the namespace for the registry and a UUID. Currently the read API retrieves a record from the database using this identifier. Opensaber would require a feature by which records can be searched and retrieved based on different properties of a record which are public. 
+
+# Approaches
+
+## Search using Neo4j
+
+Currently, when a record is added to the registry, it is stored in Neo4j.  Each record is represented in the form of a sub-graph in the DB. Complex or nested records would be represented as nodes connected to each other by edges in the graph. Simple literal properties or fields of a record are stored as properties of a node. Search will be based only on fields of the record, that are public. Private or encrypted fields will not be a part of the search feature. 
+
+### Property Based Search
+
+Property based search is performed by providing a field/property and a corresponding value to search for. The result of the search operation will include records for which this property exists and the value matches the input pattern. Search will be implemented using Gremlin traversal in Tinkerpop. In this search pattern, we will filter vertices and edges in the graph based on the property and value provided in the search input. The edge between 2 nodes decsribe the relationship between the nodes and the edge is identified by the label assigned to it. The property name provided in the search criteria can be used to filter the edge by it's label in order to search for complex nodes. The search criteria can filter vertices in the graph based on the properties of the vertices and their coreesponding values.
+
+
+### Design
+
+Below is the interface for search feature implementation
+
+```
+public interface SearchService {
+  
+	public Graph search(String field, String value);
+
+}
+```
+
+# Search API
+
+```
+POST - /search
+```
+
+**Scenario 1 - Simple property based search**
+
+**Request Body**
+
+```
+{
+  "id": //identifier , e.g. "open-saber.registry.search",
+  "ver": //verion no., "1.0",
+  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "params": {
+    "did": "", // device UUID from which API is called
+    "key": "", // API key (dynamic)
+    "msgid": "" // unique request message id, UUID
+  },
+  "request": {
+    "@context": {
+      "rdf": //expanded RDF, e.g. "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "rdfs": //rdf lists, e.g."http://www.w3.org/2000/01/rdf-schema#",
+      "sample": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/",
+      ...
+      "xsd": //schema namespace, e.g. "http://www.w3.org/2001/XMLSchema#",
+      "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
+     },
+     "joiningDate":{
+    	"@type":"sample:Date",
+    	"@value":"1990-09-03"
+      }
+   }
+}
+```
+
+
+**Scenario 2 - Edge based search**
+
+
+**Request Body**
+
+```
+{
+  "id": //identifier , e.g. "open-saber.registry.search",
+  "ver": //verion no., "1.0",
+  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "params": {
+    "did": "", // device UUID from which API is called
+    "key": "", // API key (dynamic)
+    "msgid": "" // unique request message id, UUID
+  },
+  "request": {
+    "@context": {
+      "rdf": //expanded RDF, e.g. "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "rdfs": //rdf lists, e.g."http://www.w3.org/2000/01/rdf-schema#",
+      "sample": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/",
+      ...
+      "xsd": //schema namespace, e.g. "http://www.w3.org/2001/XMLSchema#",
+      "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
+     },
+     "classesTaught":{
+        "@id":"sample:Class8"
+     }
+   }
+}
+```
+
+**Response**
+
+{
+  "id": //identifier , e.g. "open-saber.registry.search",
+  "ver": //version "1.0",
+  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "params": {
+    "resmsgid": "",
+    "msgid": "",
+    "err": "",
+    "status": "successful",
+    "errmsg": ""
+  },
+  "result": {[           
+    ...
+  ]}
+}
+
+
+
+## Search using Elasticsearch
+
+An alternate approach to this would be storing the records and implementing search using elasticsearch. Elasticsearch improves the search performance as it extremely fast and scalable. Records will be stored here in the form of documents and categorized under indices. A document is basically in JSON format and denormalized, which helps in faster searches. Elasticsearch exposes API to search documents within an index and type.
+
+
