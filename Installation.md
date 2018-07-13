@@ -6,26 +6,27 @@
 ### Building the library
 ```sh
 git clone https://github.com/project-sunbird/open-saber.git
+cd open-saber
 sh configure-dependencies.sh
 ```
 This should install default configuration, which will configure resource files required for a default Teacher Registry on your machine.
 
 #### Installing the dependencies
 ```sh
-cd open-saber/java
+cd java
 mvn clean install
 ```
 
 ### Build registry
 ```sh
-cd open-saber/java/registry
+cd registry
 mvn clean install
 ```
 
 ## Configurations
 
 #### 1 - Configure environment variables for authentication (optional)
-Authentication can be enabled/disabled in the application.yml configuration file mentioned in [understanding configuration files](#Understanding-Configuration-Files) section below. The default implementation uses Sunbird's authentication which requires the below mentioned environment variables to be configured.
+Authentication can be enabled/disabled in the application.yml configuration file mentioned in [understanding configuration files](#Understanding-Configuration-Files) section below. The default implementation uses Sunbird's authentication mechanism which is using keycloak for authentication. Keycloak installation details can be found [here](https://www.keycloak.org/docs/2.5/server_installation/topics/installation.html). Authentication requires the below mentioned environment variables to be configured. Instructions to set up the SSO key can be found [here](https://www.keycloak.org/docs/3.1/server_admin/topics/realms/keys.html).
 
 ```
 sunbird_sso_publickey = ******
@@ -57,14 +58,17 @@ Edit the configuration files or create your own custom configuration files and c
 All dependencies are now installed. All required sample configuration files are also created and if you don't want to change anything, you may simply follow the following steps to start up an opensaber instance as a Teacher Registry.
 
 ##### Running using docker
+
+In order to run using docker you need to install docker in your system. In the case of Linux systems, docker compose also needs to be installed.
+
 ```sh
-cd opensaber/java/registry
+cd registry
 docker-compose up
 ```
 
 ##### Running it as a simple jar file
 ```sh
-cd opensaber/java/registry/target
+cd registry/target
 java -jar registry.jar
 ```
 
