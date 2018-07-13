@@ -3,8 +3,28 @@
 * Java - 8+
 * Git
 
+### Building the library
+```sh
+git clone https://github.com/project-sunbird/open-saber.git
+sh configure-dependencies.sh
+```
+This should install default configuration, which will configure resource files required for a default Teacher Registry on your machine.
 
-## Step 1 - Configure environment variables for authentication (optional)
+#### Installing the dependencies
+```sh
+cd open-saber/java
+mvn clean install
+```
+
+### Build registry
+```sh
+cd open-saber/java/registry
+mvn clean install
+```
+
+## Configurations
+
+#### 1 - Configure environment variables for authentication (optional)
 Authentication can be enabled/disabled in the application.yml configuration file mentioned in [understanding configuration files](#Understanding-Configuration-Files) section below. The default implementation uses Sunbird's authentication which requires the below mentioned environment variables to be configured.
 
 ```
@@ -13,16 +33,10 @@ sunbird_sso_realm=sunbird
 sunbird_sso_url=https://dev.open-sunbird.org/auth/
 ```
 
-## Step 2 - Configurations
+#### 2A: Out of the box = Teacher Registry
+The default configuration files provided will be sufficient to start a registry instance. The default registry schema provided is for a Teacher registry.
 
-### 2A: Out of the box = Teacher Registry
-```sh
-git clone https://github.com/project-sunbird/open-saber.git
-sh configure-dependencies.sh
-```
-This should install default configuration, which will configure resource files required for a Teacher Registry on your machine.
-
-### 2B: Manual configuration (optional)
+#### 2B: Manual configuration (optional)
 Edit the configuration files or create your own custom configuration files and configure the path. Read [understanding configuration files](#Understanding-Configuration-Files) in the section below. If you just want to try it out, then skip this section and come back to it later.
 
 * **Configuring custom configuration files**
@@ -39,38 +53,24 @@ Edit the configuration files or create your own custom configuration files and c
 	audit_frame_file=${registry_config_dir}audit_frame.json
 ```
 
-## Step 3 - Build
-
-### 3A - Installing the dependencies
-```sh
-cd open-saber/java
-mvn clean install
-```
-
-### 3B - Build registry
-```sh
-cd open-saber/java/registry
-mvn clean install
-```
-
-## Step 4 - Running the Registry
+#### 3 - Running the Registry
 All dependencies are now installed. All required sample configuration files are also created and if you don't want to change anything, you may simply follow the following steps to start up an opensaber instance as a Teacher Registry.
 
-### Running using docker
+##### Running using docker
 ```sh
 cd opensaber/java/registry
 docker-compose up
 ```
 
-### Running it as a simple jar file
+##### Running it as a simple jar file
 ```sh
 cd opensaber/java/registry/target
 java -jar registry.jar
 ```
 
-## Step 5 - Taking Registry for a spin!
+#### 5 - Taking Registry for a spin!
 
-### Understanding Configuration Files
+##### Understanding Configuration Files
 
 Below mentioned configuration files should be created in [src/main/resources](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources). The script ```./configure-dependencies.sh``` will create the files to startup a full fledged Teacher Registry, but you can edit these files to suit your domain. The sample files contain comments which further explain each property.
 
@@ -85,7 +85,7 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 5. **audit_frame.json** - If audit is enabled in application.yml, this file is useful to frame the audit records so that all the facts are nested instead of being flatly presented. This helps in readability. [audit_frame.json.sample](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/resources/audit_frame.json.sample) contains short-hand names, and their namespaces used throughout the audit record that is issued into the registry.
 
 
-### Property Configurations in Detail
+#### Property Configurations in Detail
 
 The following is a list of configuration options which can be tailored for a specific instance of Opensaber. All these properties are environment variables and hence can be configured either in .bashrc or in Windows environment properties. Most of the properties have sensible defaults.
 
@@ -144,12 +144,12 @@ The following is a list of configuration options which can be tailored for a spe
 28. **sunbird_sso_url** - The fully qualified URL of the authentication service.
 
 
-### Understanding the Vocabulary File
+#### Understanding the Vocabulary File
 
 Create a domain specific vocabulary file for the application. Sample vocabulary file can be found [vocabulary.owl.sample](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources/vocabulary/vocabulary.owl.sample). This file should be placed in [src/main/resources/vocabulary](https://github.com/project-sunbird/open-saber/tree/master/java/registry/src/main/resources/vocabulary), so that it can be served as a static resource. This is useful for machine readability of your registry and also helps in understanding various terms being used in the vocabulary.
 
 
-### Testing the APIs
+#### Testing the APIs
 
 [Open Saber API specs](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Specs) and [Open Saber API Examples](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Examples) give detailed descriptions on how to use the APIs in Registry.
 
