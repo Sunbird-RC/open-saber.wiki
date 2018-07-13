@@ -53,5 +53,11 @@ The following target directories are found but unclear which is the intended tar
     ./registry-interceptor/target
     ./pojos/target
 
+Attempting to find the jar file:
+
+    find . -iname registry.jar
+    No result found
+
+
 ## Result
 Blocked, could not start the binary
