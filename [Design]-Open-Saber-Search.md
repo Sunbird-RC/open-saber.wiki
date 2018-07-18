@@ -12,12 +12,12 @@ Currently, when a record is added to the registry, it is stored in Neo4j.  Each 
 
 Property based search is performed by providing a field/property and a corresponding value to search for. The result of the search operation will include records for which this property exists and the value matches the input pattern. Search will be implemented using Gremlin traversal in Tinkerpop. 
 
-In this search pattern, we will filter vertices and edges in the graph based on the property and value provided in the search input. The edge between 2 nodes describe the relationship between the nodes and the edge is identified by the label assigned to it. The property name provided in the search criteria can be used to filter the edge by it's label in order to search for complex nodes. The search criteria can filter vertices in the graph based on the properties of the vertices and their coreesponding values.
+In this search pattern, we will filter vertices and edges in the graph based on the property and value provided in the search input. The edge between 2 nodes describe the relationship between the nodes and the edge is identified by the label assigned to it. The property name provided in the search criteria can be used to filter the edge by it's label in order to search for complex nodes. The search criteria can filter vertices in the graph based on the properties of the vertices and their corresponding values.
 
 
 ### Design
 
-Below is the interface for search feature implementation
+Below is the interface for search feature implementation.
 
 ```
 public interface SearchService {
@@ -40,8 +40,7 @@ POST - /search
 ```
 {
   "id": //identifier , e.g. "open-saber.registry.search",
-  "ver": //verion no., "1.0",
-  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "ver": //verion no., "1.0",[Java Rest Client](https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/java-rest-high.html)  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
   "params": {
     "did": "", // device UUID from which API is called
     "key": "", // API key (dynamic)
@@ -118,6 +117,8 @@ POST - /search
 
 ## Search using Elasticsearch
 
-An alternate approach to this would be storing the records and implementing search using elasticsearch. Elasticsearch improves the search performance as it extremely fast and scalable. Records will be stored here in the form of documents and categorized under indices. A document is basically in JSON format and denormalized, which helps in faster searches. Elasticsearch exposes API to search documents within an index and type.
+An alternate approach to this would be storing the records and implementing search using Elasticsearch. Elasticsearch improves the search performance as it extremely fast and scalable. Records will be stored here in the form of documents and categorised under indices. A document is basically in JSON format and denormalized, which helps in faster searches. Elasticsearch exposes API to search documents within an index and type.
+
+There are multiple client libraries which can be used to interact with Elasticsearch. One option would be to use [Java Rest Client](https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/java-rest-high.html).
 
 
