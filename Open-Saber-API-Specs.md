@@ -200,41 +200,12 @@ POST - /add?id=<id>&prop=<propertyName>
 
 #### 4. Delete
 
-This can be used to remove an entity from an existing record in the database. The API will generate an error response if the record or the entity does not exist. 
+This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist. 
 
 ```
-POST - /delete
+DELETE - /delete/<id>
 ```
 
-
-**Request Body**
-```
-{
-  "id": //identifier , e.g. "open-saber.registry.delete",
-  "ver": //verion no., "1.0",
-  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
-  "params": {
-    "did": "", // device UUID from which API is called
-    "key": "", // API key (dynamic)
-    "msgid": "" // unique request message id, UUID
-    },
-  "request": {
-     "@context": {
-      "rdf": //expanded RDF, e.g. "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-      "rdfs": //rdf lists, e.g."http://www.w3.org/2000/01/rdf-schema#",
-      "sample": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/",
-        ...
-      "xsd": //schema namespace, e.g. "http://www.w3.org/2001/XMLSchema#",
-      "@vocab": //existing or custom vocabs, e.g. "http://example.com/voc/teacher/1.0.0/"
-      },
-      "@graph": {
-       "@id": //label(identifier) of node, e.g., "sample:1234" which has the property to be deleted,
-       "gender": "teacher:GenderTypeCode-MALE" //property and value of the node that needs to be deleted
-     }
-   }
-}
-
-```
 **Response**
 ```
 {
@@ -248,8 +219,6 @@ POST - /delete
     "status": "successful",
     "errmsg": ""
   },
-  "result": {              
-    ...
-  }
+  "responseCode": "OK"
 }
 ```
