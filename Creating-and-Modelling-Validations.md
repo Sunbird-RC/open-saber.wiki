@@ -90,7 +90,7 @@ sample:PersonShape CLOSED {
 
 ```
 
-**Cardinality Description**
+##### Cardinality Description
 
 1. ```{1,2}``` - This indicates the cardinality specified by the pattern {min,max}, where min and max indicates the minimum and the maximum cardinality. Here, the field needs to be sent with exactly 1 value or an array consisting of 2 values.
 2. ```{2}``` - Exactly an array of 2 values should be sent for this field.
