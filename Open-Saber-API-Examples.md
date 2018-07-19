@@ -64,7 +64,7 @@ POST - <BASE_URL>/add
 
 
 ```
-GET - <BASE_URL>/38e57c47-3bf5-4320-a94c-de1ad98c5387 (IRI of the book)
+GET - <BASE_URL>/read/38e57c47-3bf5-4320-a94c-de1ad98c5387 (ID of the book)
 ```
 
 **Response Body**
@@ -136,7 +136,7 @@ GET - <BASE_URL>/38e57c47-3bf5-4320-a94c-de1ad98c5387 (IRI of the book)
 
 
 ```
-GET - <BASE_URL>/38e57c47-3bf5-4320-a94c-de1ad98c5388 (IRI of the review)
+GET - <BASE_URL>/read/38e57c47-3bf5-4320-a94c-de1ad98c5388 (ID of the review)
 ```
 
 **Response Body**
@@ -162,7 +162,7 @@ GET - <BASE_URL>/38e57c47-3bf5-4320-a94c-de1ad98c5388 (IRI of the review)
 }
 ```
 
-#### Scenario 3: Updating literal properties of a book. For e.g. bookCode and title 
+#### Scenario 4: Updating literal properties of a book. For e.g. bookCode and title 
 
 
 ```
@@ -186,7 +186,7 @@ POST - <BASE_URL>/update
 ```
 
 
-#### Scenario 4: Updating the review for a book. For e.g. modifying the reviewComments.
+#### Scenario 5: Updating the review for a book. For e.g. modifying the reviewComments.
 
 
 ```
@@ -208,7 +208,7 @@ POST - <BASE_URL>/update
 }
 ```
 
-#### Scenario 5: Updating single-valued enumerated properties of a book. For e.g. language.
+#### Scenario 6: Updating single-valued enumerated properties of a book. For e.g. language.
 
 ```
 POST - <BASE_URL>/update
@@ -229,7 +229,7 @@ POST - <BASE_URL>/update
 }
 ```
 
-#### Scenario 6: Updating multi-valued enumerated properties of a book. For e.g. genre.
+#### Scenario 7: Updating multi-valued enumerated properties of a book. For e.g. genre.
 
 ```
 POST - <BASE_URL>/update
@@ -250,7 +250,7 @@ POST - <BASE_URL>/update
 }
 ```
 
-#### Scenario 7: Updating multi-valued literal properties of a book. For e.g. tags
+#### Scenario 8: Updating multi-valued literal properties of a book. For e.g. tags
 
 
 ```
@@ -272,7 +272,7 @@ POST - <BASE_URL>/update
 }
 ```
 
-#### Scenario 8: Adding a review to a book
+#### Scenario 9: Adding a review to a book
 
 ```
 POST - <BASE_URL>/add?id=<id>&prop=<propertyName>
@@ -289,6 +289,28 @@ POST - <BASE_URL>/add?id=<id>&prop=<propertyName>
 		"reviewComment": "Gripping and fun-filled series.",
 		"reviewerName": "Jane Doe"
 	}
+}
+```
+
+#### Scenario 10: Delete a review of the book
+
+```
+DELETE - <BASE_URL>/delete/38e57c47-3bf5-4320-a94c-de1ad98c5388 (ID of the review)
+```
+
+**Response Body**
+
+```
+{
+    ... //response wrapper
+	"params":
+	{
+        "resmsgid": "",
+        "msgid": "820ef939-be9f-4de4-81ee-53b987153bbb",
+        "err": "",
+        "status": "SUCCESSFUL",
+        "errmsg": ""
+    }
 }
 ```
 
