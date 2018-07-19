@@ -117,8 +117,6 @@ POST - /search
 
 ## Search using Elasticsearch
 
-An alternate approach to this would be storing the records and implementing search using Elasticsearch. Elasticsearch improves the search performance as it extremely fast and scalable. Records will be stored here in the form of documents and categorised under indices. A document is basically in JSON format and denormalized, which helps in faster searches. Elasticsearch exposes API to search documents within an index and type.
-
-There are multiple client libraries which can be used to interact with Elasticsearch. One option would be to use [Java Rest Client](https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/java-rest-high.html).
+An alternate approach to this would be storing the records and implementing search using Elasticsearch. Elasticsearch improves the search performance as it extremely fast and scalable. Records will be stored here in the form of documents and categorised under indices. A document is basically in JSON format and denormalized, which helps in faster searches. Elasticsearch exposes API to search documents within an index and type. There are multiple client libraries which can be used to interact with Elasticsearch. One option would be to use [Java Rest Client](https://www.elastic.co/guide/en/elasticsearch/client/java-rest/current/java-rest-high.html). In order to insert records into Elasticsearch, we can use the event handler for transactions in Neo4j. The afterCommit method in this interface can be implemented to send data to Elasticsearch which will ensure that only when a transaction is successfully committed,  the data is sent. 
 
 
