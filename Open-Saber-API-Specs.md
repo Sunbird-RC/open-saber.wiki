@@ -222,3 +222,31 @@ DELETE - /delete/<id>
   "responseCode": "OK"
 }
 ```
+
+#### 5. Read
+
+This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist. 
+
+```
+GET - /read/<id>
+```
+
+**Response**
+```
+{
+  "id": //identifier , e.g. "open-saber.registry.read",
+  "ver": //version "1.0",
+  "ets": //epoch timestamp in format "YYYY-MM-DDThh:mm:ssZ+/-nn.nn",
+  "params": {
+    "resmsgid": "",
+    "msgid": "",
+    "err": "",
+    "status": "successful",
+    "errmsg": ""
+  },
+  "responseCode": "OK",
+  "result": {              
+    ...
+  }
+}
+```
