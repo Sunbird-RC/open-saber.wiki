@@ -16,7 +16,7 @@ The validations schema is modelled based on the data that needs to be inserted o
 
 This constraint is used to validate the field name as expected by the application. When the Shape is defined as a CLOSED shape in the shape expressions(ShEx) schema file, the validator verifies that the fields in the request, match the fields defined within the Shape. If any field specified in the request is missing from the corresponding shape expression defined in the schema, then data would be termed as invalid because an unidentified field was sent in the request.
 
-**Example**
+#### Example
 
 Consider a relational database with a User table consisting of 5 columns - ```id, givenName, familyName, email, telephone```. In this case, in order to validate the data for insertion into this table, we need to create a Shape Expressions(ShEx) schema file as shown below. The CLOSED constraint is added to Shape definition below.
 
@@ -69,13 +69,13 @@ A request to insert data into this table as shown below would be treated as vali
 
 ### Datatype Validation
 
-In order to verify whether the field is of the required datatype as expected by the application, this validation is used. In the above [example](#Example), you can see the datatypes - ```schema:Text``` defined for each of the fields. If there is a mismatch between the datatype sent in the request and the datatype specified in the validation schema, the input data would be considered invalid.
+In order to verify whether the field is of the required datatype as expected by the application, this validation is used. In the above [example](#example), you can see the datatypes - ```schema:Text``` defined for each of the fields. If there is a mismatch between the datatype sent in the request and the datatype specified in the validation schema, the input data would be considered invalid.
 
 
 
 ### Cardinality Validation
 
-This validation is used to verify the number of values associated to a field. By default in the above [example](#Example), you can see that no cardinality is defined. So when cardinality is not specified, the schema defaults it to 1, which means that each of the 4 fields are mandatory and requires exactly 1 value to be sent for each of the fields.
+This validation is used to verify the number of values associated to a field. By default in the above [example](#example), you can see that no cardinality is defined. So when cardinality is not specified, the schema defaults it to 1, which means that each of the 4 fields are mandatory and requires exactly 1 value to be sent for each of the fields.
 
 Below is an example indicating the cardinality.
 
@@ -97,9 +97,9 @@ sample:PersonShape CLOSED {
 
 **Cardinality Description**
 
-```{1,2}``` - This indicates the cardinality specified by the pattern {min,max}, where min and max indicates the minimum and the maximum cardinality. Here, the field needs to be sent with exactly 1 value or an array consisting of 2 values.
-```{2}``` - Exactly an array of 2 values should be sent for this field.
-```*``` - The field can have 0 or any number of values, which means that the field is non-mandatory or it can be sent with a array consisting of any number of values.
+1. ```{1,2}``` - This indicates the cardinality specified by the pattern {min,max}, where min and max indicates the minimum and the maximum cardinality. Here, the field needs to be sent with exactly 1 value or an array consisting of 2 values.
+2. ```{2}``` - Exactly an array of 2 values should be sent for this field.
+3. ```*``` - The field can have 0 or any number of values, which means that the field is non-mandatory and it can also be sent with a array consisting of any number of values.
 
 # Summary
  
