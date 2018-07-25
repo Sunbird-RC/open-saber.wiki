@@ -23,7 +23,7 @@
 5. Implement the **execute()** method to include the logic/functionality for the middleware.
 6. Currently the **next()** method is not being used in the middleware, so an empty implementation can be added for now.
 
-7. Modify the [pom.xml](https://github.com/project-sunbird/open-saber/blob/master/java/middleware/registry-middleware/pom.xml) file in [registry-middleware](https://github.com/project-sunbird/open-saber/tree/master/java/registry-middleware) to include this newly created middleware artifact as a module
+7. Modify the [pom.xml](https://github.com/project-sunbird/open-saber/blob/master/java/middleware/registry-middleware/pom.xml) file in [registry-middleware](https://github.com/project-sunbird/open-saber/tree/master/java/middleware/registry-middleware) to include this newly created middleware artifact as a module
 
 8. Modify the [pom.xml](https://github.com/project-sunbird/open-saber/blob/master/java/middleware/pom.xml) in [middleware](https://github.com/project-sunbird/open-saber/blob/master/java/middleware) to specify the version and the dependency for this newly created artifact
 
