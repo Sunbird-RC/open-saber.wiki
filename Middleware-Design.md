@@ -15,10 +15,10 @@ Opensaber middleware is an independent set of plug-able software components whic
 
 Middleware is being currently designed using Interceptors in spring framework. As the name suggests, it intercepts incoming requests and outgoing responses of an application. Thus giving us a control on the data flow within the application. It provides handlers which are capable of manipulating the data within the request and response and also control the data that is sent to the view. Base interface for the middleware is given below.
 ```
-public interface BaseMiddleware {
+public interface Middleware {
   
-	public void execute(HttpServletRequest request, HttpServletResponse response) throws IOException;
-	public void next(HttpServletRequest request, HttpServletResponse response) throws IOException;
+	Map<String,Object> execute(Map<String,Object> mapData) throws IOException, MiddlewareHaltException;
+	Map<String,Object> next(Map<String,Object> mapData) throws IOException;
 
 }
 ```
