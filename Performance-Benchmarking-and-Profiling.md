@@ -1,7 +1,7 @@
 ## STEPS
 
 1. Install [API Bench](https://github.com/apigee/apib). 
-2. Set the property perf.monitoring.enabled to true. This is to enable profiling. 
+2. Set the property [perf.monitoring.enabled](https://github.com/project-sunbird/open-saber/blob/b09b444f08ce56f19049e7ae672f9290fd688217/java/registry/src/main/resources/application.yml.sample#L15) to true. This is to enable profiling. 
 2. Build and start the registry application.
 3. Run the below commands in the base directory of this installation.
 
