@@ -18,7 +18,7 @@
     <version>0.0.1-SNAPSHOT</version>
 </dependency>
 ```
-4. Create a java class implementing the [BaseMiddleware](https://github.com/project-sunbird/open-saber/blob/master/java/middleware-commons/src/main/java/io/opensaber/registry/middleware/BaseMiddleware.java) interface
+4. Create a java class implementing the [Middleware](https://github.com/project-sunbird/open-saber/blob/master/java/middleware-commons/src/main/java/io/opensaber/registry/middleware/Middleware.java) interface.
 
 5. Implement the **execute()** method to include the logic/functionality for the middleware.
 6. Currently the **next()** method is not being used in the middleware, so an empty implementation can be added for now.
