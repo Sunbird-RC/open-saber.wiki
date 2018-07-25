@@ -12,6 +12,6 @@
 
 ## STEPS TO CONFIGURE INTERCEPTOR
 
-1. Configuration for the interceptor can be added in [InterceptorConfiguration](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/main/java/io/opensaber/registry/config/InterceptorConfiguration.java) class
+1. Configuration for the interceptor can be added in [GenericConfiguration](https://github.com/project-sunbird/open-saber/blob/b09b444f08ce56f19049e7ae672f9290fd688217/java/registry/src/main/java/io/opensaber/registry/config/GenericConfiguration.java#L208) class
  
 2. While adding this configuration, the route needs to be specified, if not, it would apply to all routes
