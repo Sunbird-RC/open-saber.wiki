@@ -3,7 +3,7 @@
 1. Create a [.feature](https://docs.cucumber.io/gherkin/reference/#feature) file with the below information.
    * A line starting with the keyword **Feature** followed by a statement indicating the purpose of the test
    * Multiple scenarios which are also statements starting with the keyword **Scenario** followed by a line specifying the scenario or different scenarios for the test
-   * Under each scenario statement, steps are created using the keywords [Given, When and Then](https://github.com/cucumber/cucumber/wiki/Given-When-Then)
+   * Under each scenario statement, steps are created using the keywords [Given, When and Then](https://docs.cucumber.io/gherkin/reference/#steps)
         * Given - Statements beginning with the keyword **Given**, and used to specify test assumptions or                    validations
         * When -  Statements beginning with the keyword **When**, and used to specify the key action that the 
 scenario achieves
