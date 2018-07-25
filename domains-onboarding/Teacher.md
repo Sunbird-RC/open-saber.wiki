@@ -110,7 +110,7 @@ Vocabularies are never complete but the first iteration of `Teacher` and `Core` 
 
 ## Deploying OpenSaber
 
-Read the [Installation Guide](../Installation) for deploying OpenSaber. After deploying
+Read the [Installation Guide](/Installation) for deploying OpenSaber. After deploying
 
 ## Calling the OpenSaber APIs
 
