@@ -9,7 +9,7 @@
 scenario achieves
         * Then - Statements beginning with the keyword **Then**, and used to specify the outcome of the scenario
 
-2. Create a java class in which the features, scenarios and steps mentioned above are implemented. An example can be found [here](https://github.com/project-sunbird/open-saber/blob/master/java/registry/src/test/java/io/opensaber/registry/controller/RegistryControllerSteps.java).
+2. Create a java class in which the features, scenarios and steps mentioned above are implemented. An example can be found [here](https://github.com/project-sunbird/open-saber/blob/master/java/cukes/src/test/java/io/opensaber/registry/test/RegistryIntegrationSteps.java).
 
 3. Create a test class with a sample format as given below. The keyword **features** is used to specify paths of .feature files and **glue** keyword is used to specify paths of steps files. 
 ```
