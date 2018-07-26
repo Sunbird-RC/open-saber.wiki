@@ -10,8 +10,8 @@ Each record in Opensaber registry is uniquely identified using the id of the rec
 
 # Use Cases
 
-* Search all teachers with a given name.
-* Search all teachers who teach a given subject.
+* Search all entities for any given readable public attribute.
+* Search all entities for any given relation.
 
 # Open Questions
 
