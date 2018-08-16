@@ -13,12 +13,12 @@ Each record in Opensaber registry is uniquely identified using the id of the rec
 * Search all entities for any given readable public attribute.
 * Search all entities for any given relation.
 
-# Open Questions
+# FAQs
 
-* Should we have different operators for search? For e.g. search all teachers who were born after 1950 (assuming DOB is public).
-* The current design proposes to do a either/or approach for property name and value. Should we consider both as a search scope?
-* What should be the maximum search result count?
-* Can we provide an ability to choose the content of the search result (for e.g. include only ids, or include ids and a set of given fields)?
+* Should we have different operators for search? For e.g. search all teachers who were born after 1950 (assuming DOB is public). - _Currently the basic search feature handles only equality operation for each filter. Other operations are not in current scope._
+* The current design proposes to do a either/or approach for property name and value. Should we consider both as a search scope? - _The implementation takes property name and value as a combination for search._
+* What should be the maximum search result count? - _Search feature returns all matching results as per the current implementation. Limiting the results are not in current scope._
+* Can we provide an ability to choose the content of the search result (for e.g. include only ids, or include ids and a set of given fields)? - _As per the current implementation, the nested records would include only the ids, but the primary record will include all fields._
 
 # Approaches
 
