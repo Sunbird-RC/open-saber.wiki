@@ -1,4 +1,4 @@
-# APIs with JSON & LD support
+## APIs with JSON & LD support
 
 ## 1. Create
 
@@ -10,82 +10,83 @@ Content Type - application/json or application/ld+json
 ```
 **Request Body**
 ```
-`{`
-  `"id": "open-saber.registry.create",`
-  `"ver": "1.0",`
-  `"ets": "11234",`
-  `"params": {`
-    `"did": "",`
-    `"key": "",`
-    `"msgid": ""`
-  `},`
-  `"request": {`
-    `"Teacher": {`
-      `"serialNum": 6,`
-      `"teacherCode": "12234",`
-      `"nationalIdentifier": "1234567890123456",`
-      `"teacherName": "Marvin Pande",`
-      `"gender": "GenderTypeCode-MALE",`
-      `"birthDate": "1990-12-06",`
-      `"socialCategory": "SocialCategoryTypeCode-GENERAL",`
-      `"highestAcademicQualification": "AcademicQualificationTypeCode-PHD",`
-      `"highestTeacherQualification": "TeacherQualificationTypeCode-MED",`
-      `"yearOfJoiningService": "2014",`
-      `"teachingRole": {`
-        `"@type": "TeachingRole",`
-        `"teacherType": "TeacherTypeCode-HEAD",`
-        `"appointmentType": "TeacherAppointmentTypeCode-REGULAR",`
-        `"classesTaught": "ClassTypeCode-SECONDARYANDHIGHERSECONDARY",`
-        `"appointedForSubjects": "SubjectCode-ENGLISH",`
-        `"mainSubjectsTaught": [`
-          `"SubjectCode-SOCIALSTUDIES",`
-          `"SubjectCode-ENGLISH"`
-        `],`
-        `"appointmentYear": "2015"`
-      `},`
-      `"inServiceTeacherTrainingFromBRC": {`
-        `"@type": "InServiceTeacherTrainingFromBlockResourceCentre",`
-        `"daysOfInServiceTeacherTraining": "10"`
-      `},`
-      `"inServiceTeacherTrainingFromCRC": {`
-        `"@type": "InServiceTeacherTrainingFromClusterResourceCentre",`
-        `"daysOfInServiceTeacherTraining": "2"`
-      `},`
-      `"inServiceTeacherTrainingFromDIET": {`
-        `"@type": "InServiceTeacherTrainingFromDIET",`
-        `"daysOfInServiceTeacherTraining": "5.5"`
-      `},`
-      `"inServiceTeacherTrainingFromOthers": {`
-        `"@type": "InServiceTeacherTrainingFromOthers",`
-        `"daysOfInServiceTeacherTraining": "3.5"`
-      `},`
-      `"nonTeachingAssignmentsForAcademicCalendar": {`
-        `"@type": "NonTeachingAssignmentsForAcademicCalendar",`
-        `"daysOfNonTeachingAssignments": "6"`
-      `},`
-      `"basicProficiencyLevel": [`
-        `{`
-          `"@type": "BasicProficiencyLevel",`
-          `"proficiencySubject": "SubjectCode-MATH",`
-          `"proficiencyAcademicQualification": "AcademicQualificationTypeCode-PHD"`
-        `},`
-        `{`
-          `"@type": "BasicProficiencyLevel",`
-          `"proficiencySubject": "SubjectCode-ENGLISH",`
-          `"proficiencyAcademicQualification": "AcademicQualificationTypeCode-HIGHERSECONDARY"`
-        `},`
-        `{`
-          `"@type": "BasicProficiencyLevel",`
-          `"proficiencySubject": "SubjectCode-SOCIALSTUDIES",`
-          `"proficiencyAcademicQualification": "AcademicQualificationTypeCode-SECONDARY"`
-        `}`
-      `],`
-      `"disabilityType": "DisabilityCode-NA",`
-      `"trainedForChildrenSpecialNeeds": "YesNoCode-YES",`
-      `"trainedinUseOfComputer": "YesNoCode-YES"`
-    `}`
-  `}`
-`}`
+{
+  "id": "open-saber.registry.create",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+    "Teacher": {
+      "serialNum": 6,
+      "teacherCode": "12234",
+      "nationalIdentifier": "1234567890123456",
+      "teacherName": "Marvin Pande",
+      "gender": "GenderTypeCode-MALE",
+      "birthDate": "1990-12-06",
+      "socialCategory": "SocialCategoryTypeCode-GENERAL",
+      "highestAcademicQualification": "AcademicQualificationTypeCode-PHD",
+      "highestTeacherQualification": "TeacherQualificationTypeCode-MED",
+      "yearOfJoiningService": "2014",
+      "teachingRole": {
+        "@type": "TeachingRole",
+        "teacherType": "TeacherTypeCode-HEAD",
+        "appointmentType": "TeacherAppointmentTypeCode-REGULAR",
+        "classesTaught": "ClassTypeCode-SECONDARYANDHIGHERSECONDARY",
+        "appointedForSubjects": "SubjectCode-ENGLISH",
+        "mainSubjectsTaught": [
+          "SubjectCode-SOCIALSTUDIES",
+          "SubjectCode-ENGLISH"
+        ],
+        "appointmentYear": "2015"
+      },
+      "inServiceTeacherTrainingFromBRC": {
+        "@type": "InServiceTeacherTrainingFromBlockResourceCentre",
+        "daysOfInServiceTeacherTraining": "10"
+      },
+      "inServiceTeacherTrainingFromCRC": {
+        "@type": "InServiceTeacherTrainingFromClusterResourceCentre",
+        "daysOfInServiceTeacherTraining": "2"
+      },
+      "inServiceTeacherTrainingFromDIET": {
+        "@type": "InServiceTeacherTrainingFromDIET",
+        "daysOfInServiceTeacherTraining": "5.5"
+      },
+      "inServiceTeacherTrainingFromOthers": {
+        "@type": "InServiceTeacherTrainingFromOthers",
+        "daysOfInServiceTeacherTraining": "3.5"
+      },
+      "nonTeachingAssignmentsForAcademicCalendar": {
+        "@type": "NonTeachingAssignmentsForAcademicCalendar",
+        "daysOfNonTeachingAssignments": "6"
+      },
+      "basicProficiencyLevel": [
+        {
+          "@type": "BasicProficiencyLevel",
+          "proficiencySubject": "SubjectCode-MATH",
+          "proficiencyAcademicQualification": "AcademicQualificationTypeCode-PHD"
+        },
+        {
+          "@type": "BasicProficiencyLevel",
+          "proficiencySubject": "SubjectCode-ENGLISH",
+          "proficiencyAcademicQualification": "AcademicQualificationTypeCode-HIGHERSECONDARY"
+        },
+        {
+          "@type": "BasicProficiencyLevel",
+          "proficiencySubject": "SubjectCode-SOCIALSTUDIES",
+          "proficiencyAcademicQualification": "AcademicQualificationTypeCode-SECONDARY"
+        }
+      ],
+      "disabilityType": "DisabilityCode-NA",
+      "trainedForChildrenSpecialNeeds": "YesNoCode-YES",
+      "trainedinUseOfComputer": "YesNoCode-YES"
+    }
+  }
+}
+
 
 ```
 **Response**
@@ -112,7 +113,7 @@ Content Type - application/json or application/ld+json
 
 This updates an existing record in the registry. Only properties of existing records can be updated via this API. The API will generate an error response if a valid identifier (@id) for the record or the nested records is not sent. These valid identifiers must be existing in database.
 ```
-POST - /add,  
+POST - /update,  
 Content Type - application/json or application/ld+json
 ```
 **Request Body**
@@ -396,5 +397,30 @@ Default Accept - application/json
 }
 ```
 
+## 5. Delete
+
+This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
+
+```
+DELETE - /delete/<id>
+```
+
+```
+**Response**
+```
+{
+  "id": "open-saber.registry.delete",
+  "ver": "1.0",
+  "ets": "",
+  "params": {
+    "resmsgid": "",
+    "msgid": "",
+    "err": "",
+    "status": "successful",
+    "errmsg": ""
+  },
+  "responseCode": "OK"
+}
+```
 
 
