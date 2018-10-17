@@ -1,4 +1,4 @@
-## APIs with JSON & LD support
+## APIs with JSON support
 
 ### 1. Create
 
@@ -6,7 +6,7 @@ This creates a new record in the registry.
 
 ```
 POST - /add,  
-Content Type - application/json or application/ld+json
+Content Type - application/json 
 ```
 **Request Body**
 ```
@@ -114,7 +114,7 @@ Content Type - application/json or application/ld+json
 This updates an existing record in the registry. Only properties of existing records can be updated via this API. The API will generate an error response if a valid identifier (@id) for the record or the nested records is not sent. These valid identifiers must be existing in database.
 ```
 POST - /update,  
-Content Type - application/json or application/ld+json
+Content Type - application/json
 ```
 **Request Body**
 ```
@@ -157,7 +157,7 @@ Content Type - application/json or application/ld+json
 This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
 ```
 GET - /read/<id>,  
-Accept - application/json, application/ld+json
+Accept - application/json or application/ld+json 
 Default Accept - application/json
 ```
 **Response**
@@ -250,8 +250,8 @@ Default Accept - application/json
 
 ```
 POST - /search,  
-Content Type - application/json or application/ld+json
-Accept - application/json, application/ld+json
+Content Type - application/json 
+Accept - application/json or application/ld+json
 Default Accept - application/json
 ```
 **Request Body**
