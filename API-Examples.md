@@ -5,9 +5,9 @@
 This creates a new record in the registry.
 
 
-```
+`````
 POST - /create
-```
+`````
 
 **Request Body**
 
