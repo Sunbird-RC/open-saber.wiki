@@ -1,6 +1,6 @@
 ## APIs with JSON & LD support
 
-## 1. Create
+### 1. Create
 
 This creates a new record in the registry.
 
@@ -109,7 +109,7 @@ Content Type - application/json or application/ld+json
 }
 ```
 
-## 2. Update
+### 2. Update
 
 This updates an existing record in the registry. Only properties of existing records can be updated via this API. The API will generate an error response if a valid identifier (@id) for the record or the nested records is not sent. These valid identifiers must be existing in database.
 ```
@@ -152,7 +152,7 @@ Content Type - application/json or application/ld+json
     "responseCode": "OK"
 }
 ```
-## 3. Read
+### 3. Read
 
 This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
 ```
@@ -246,7 +246,7 @@ Default Accept - application/json
 }
 ```
 
- ## 4. Search 
+### 4. Search 
 
 ```
 POST - /search,  
@@ -397,7 +397,7 @@ Default Accept - application/json
 }
 ```
 
-## 5. Delete
+### 5. Delete
 
 This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
 
@@ -405,7 +405,6 @@ This can be used to remove an entity from the database, the url path variable id
 DELETE - /delete/<id>
 ```
 
-```
 **Response**
 ```
 {
