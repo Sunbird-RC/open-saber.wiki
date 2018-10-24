@@ -1,4 +1,5 @@
 ## APIs with JSON support
+**From release 1.1.0 only.**
 
 ### 1. Create
 
