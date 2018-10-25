@@ -22,6 +22,14 @@ Content Type - application/json
   },
   "request": {
     "Teacher": {
+      "signatures": {
+        "@type": "sc:GraphSignature2012",
+        "signatureFor": "http://localhost:8080/serialNum",
+        "creator": "https://example.com/i/pat/keys/5",
+        "created": "2017-09-23T20:21:34Z",
+        "nonce": "2bbgh3dgjg2302d-d2b3gi423d42",
+        "signatureValue": "eyiOiJKJ0eXA...OEjgFWFXk"
+      },
       "serialNum": 6,
       "teacherCode": "12234",
       "nationalIdentifier": "1234567890123456",
@@ -120,7 +128,7 @@ Content Type - application/json
 **Request Body**
 ```
 {
-  "id": "open-saber.registry.create",
+  "id": "open-saber.registry.update",
   "ver": "1.0",
   "ets": "11234",
   "params": {
@@ -130,8 +138,15 @@ Content Type - application/json
   },
   "request": {
     "Teacher": {
-      "@id": "a53e374d-1724-44d1-9fd9-b500c66590bb",
-      "serialNum": 5
+      "@id": "32f440cc-13a7-4b5e-915c-4272586a3572",
+      "signatures": {
+        "@type": "sc:GraphSignature2012",
+        "signatureFor": "http://localhost:8080/serialNum",
+        "created": "2017-09-23T20:21:34Z",
+        "creator": "https://example.com/i/pat/keys/5",
+        "nonce": "2bbgh3dgjg2302d-d2b3gi423d42",
+        "signatureValue": "eyiOiJKJ0eXA...OEjgFWFXkUpdated"
+      }
     }
   }
 }
