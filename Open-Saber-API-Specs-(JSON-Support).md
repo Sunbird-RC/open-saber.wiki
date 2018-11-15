@@ -150,6 +150,30 @@ Content Type - application/json
     }
   }
 }
+OR for nested record-
+{
+  "id": "open-saber.registry.update",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+    "TeachingRole": {
+      "@id": "436360fd-6f0f-44bd-9b95-bd753ed98812",
+      "signatures": {
+        "@type": "sc:GraphSignature2012",
+        "signatureFor": "http://localhost:8080/appointmentType",
+        "created": "2017-09-23T20:21:34Z",
+        "creator": "https://example.com/i/pat/keys/5",
+        "nonce": "2bbgh3dgjg2302d-d2b3gi423d42",
+        "signatureValue": "eyiOiJKJ0eXA...OEjgFWFXkUpdateddd"
+      }
+    }
+  }
+}
 
 ```
 **Response**
