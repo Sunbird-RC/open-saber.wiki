@@ -196,9 +196,26 @@ OR for nested record-
 
 This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
 ```
-GET - /read/<id>,  
+POST - /read,  
 Accept - application/json or application/ld+json 
 Default Accept - application/json
+```
+**Request Body**
+```
+{
+  "id": "open-saber.registry.read",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+      "id": "9c7a6bf3-d39a-4016-a635-74cb4aa3cb7c",
+      "includeSignatures": true
+  }
+}
 ```
 **Response**
 ```
