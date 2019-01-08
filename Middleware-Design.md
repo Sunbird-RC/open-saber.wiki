@@ -7,7 +7,7 @@ Opensaber middleware is an independent set of plug-able software components whic
 
 * Perform token based authentication and authorisation for each request
 * Serialize the data
-* Perform format changes such as conversions between JSON-LD and RDF formats 
+* Perform format changes such as conversions between JSON-LD and JSON formats 
 * Validate the incoming request data based on registry specific rules
 
 
@@ -24,9 +24,7 @@ public interface Middleware {
 ```
 Each middleware we create needs to implement the execute method in the above interface which should include the functionality for the middleware .Currently since we are using interceptors in spring framework to invoke the middleware, the ordering and the chaining is handled through configuration within the framework. Is it also possible to replace this chaining mechanism with a custom chaining approach instead of the interceptor mechanism.
 
-Base classes, [BaseRequestHandler](https://github.com/project-sunbird/open-saber/tree/master/java/registry-interceptor/src/main/java/io/opensaber/registry/interceptor/handler/BaseRequestHandler.java) and [BaseResponseHandler](https://github.com/project-sunbird/open-saber/tree/master/java/registry-interceptor/src/main/java/io/opensaber/registry/interceptor/handler/BaseResponseHandler.java) have been created for handling request and response data. The middlewares created will make use of these handlers to access the request and response object, manipulate the data within them and create custom requests or responses in order to pass it to the next handler/middleware in the sequence configured. 
-
-Similarly requests and response wrappers, [RequestWrapper](https://github.com/project-sunbird/open-saber/tree/master/java/registry-interceptor/src/main/java/io/opensaber/registry/interceptor/handler/RequestWrapper.java) and [ResponseWrapper](https://github.com/project-sunbird/open-saber/tree/master/java/registry-interceptor/src/main/java/io/opensaber/registry/interceptor/handler/ResponseWrapper.java) have been created in order to enable reading of the request and response content multiple times, since there could be no middleware or even a sequence of middlewares which will require access to read the request or the response content repeatedly.
+[APIMessage](https://github.com/project-sunbird/open-saber/blob/master/java/pojos/src/main/java/io/opensaber/pojos/APIMessage.java) contains the incoming request and HTTP servlet objects that can be used to exchange data across middlewares. This helps in not 
 
 Spring interceptor is created by implementing the HandlerInterceptor interface in spring framework. This interface involves three methods - preHandle, postHandle and afterCompletion. 
 
@@ -34,24 +32,6 @@ Spring interceptor is created by implementing the HandlerInterceptor interface i
 * postHandle - This method gets invoked after the handler invocation is complete, but before the response is rendered
 * afterCompletion - This method gets invoked after the request is completed, mostly used for cleanups
 
-Sample interceptor structure can be found below.
-```
-public class JsonldToRdfInterceptor implements HandlerInterceptor{
-
-	@Override
-	public boolean preHandle(HttpServletRequest request,
-	  HttpServletResponse response, Object object) throws Exception {
-	}
-	@Override
-	public void postHandle(HttpServletRequest request,HttpServletResponse response,
-	  Object handler, ModelAndView modelAndView) throws Exception {	
-	}
-	@Override
-	public void afterCompletion(HttpServletRequest request, HttpServletResponse response,
-	  Object handler, Exception ex) {
-	}	`
-}
-```
 ## Benefits of using Interceptors
 
 * Interceptors are plug-able and configurable, hence they can be added or removed from the application anytime. 
@@ -62,17 +42,7 @@ public class JsonldToRdfInterceptor implements HandlerInterceptor{
 * They also provide option to do cleanup after the view is rendered
 
 
-## Examples
-
-### JSON-LD to RDF Converter
-
-This feature accepts data in JSON-LD format and converts to RDF format. Suppose an entity needs to be added to a registry. The data in the request is in JSON-LD format. The data needs to be converted to RDF format before it is saved into the database. This can be handled by an interceptor, which handles every incoming request to save data, validates the JSON-LD format and converts it into RDF before it reaches the handler i.e. the controller of the request.
-
-
-### RDF to JSON-LD Converter
-
-This feature accepts data in RDF format and converts to JSON-LD format. When an entity is read from the database, it needs to be converted to JSON-LD before the response reaches the view. This can be handled by an interceptor, which handles every outgoing response and converts it into JSON-LD.
-
+## Example
 
 ### Token Based Authentication and Authorization
 
