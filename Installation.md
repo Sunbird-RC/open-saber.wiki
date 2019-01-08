@@ -49,7 +49,7 @@ Edit the configuration files or create your own custom configuration files and c
 ```
 
 #### 3 - Running the Registry
-All dependencies are now installed. All required sample configuration files are also created and if you don't want to change anything, you may simply follow the following steps to start up an OpenSaber instance as a Teacher Registry.
+All dependencies are now installed. All required sample configuration files are also created and if you don't want to change anything, you may simply follow the following steps to start up an OpenSABER instance as a Teacher Registry.
 
 ##### Running using docker
 
@@ -85,7 +85,7 @@ Below mentioned configuration files should be created in [src/main/resources](ht
 
 #### Property Configurations in Detail
 
-The following is a list of configuration options which can be tailored for a specific instance of OpenSaber. All these properties are environment variables and hence can be configured either in .bashrc or in Windows environment properties. Most of the properties have sensible defaults.
+The following is a list of configuration options which can be tailored for a specific instance of OpenSABER. All these properties are environment variables and hence can be configured either in .bashrc or in Windows environment properties. Most of the properties have sensible defaults.
 
 1. **perf_monitoring_enabled** - This property is used to enable/disable performance instrumentation to performance tune various APIs.
 
@@ -95,7 +95,7 @@ The following is a list of configuration options which can be tailored for a spe
 
 4. **config_schema_file** - The fully qualified filename with the `file://` protocol prefix for configuring fields that need to be encrypted. The default filename will be `schema-configuration.jsonld` and will be loaded from the classpath. This file will be in JSON-LD format.
 
-5. **database** - The storage database provider for the OpenSaber instance. The default database will be `NEO4J`. Refer to application.yml for more details.
+5. **database** - The storage database provider for the OpenSABER instance. The default database will be `NEO4J`. Refer to application.yml for more details.
 
 6. **frame_file** - The Full qualified filename with the `file://` protocol prefix for framing a record read from the database. The default value will be `frame.json` and will be loaded from the classpath. For further details, you can refer to [understanding configuration files](#Understanding-Configuration-Files) above.
 
@@ -137,6 +137,6 @@ Create a domain specific vocabulary file for the application. Sample vocabulary 
 
 #### Testing the APIs
 
-[Open Saber API specs](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Specs) and [Open Saber API Examples](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Examples) give detailed descriptions on how to use the APIs in Registry.
+[OpenSABER API specs](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Specs) and [OpenSABER API Examples](https://github.com/project-sunbird/open-saber/wiki/Open-Saber-API-Examples) give detailed descriptions on how to use the APIs in Registry.
 
 

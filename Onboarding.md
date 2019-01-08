@@ -1,12 +1,17 @@
 # Overview
 
-This document shows how a new domain, in this case, teacher domain is enabled using opensaber. For simplicity, the entire workflow of taking opensaber and customizing it are the following steps:
-1. Creating a new RDF vocabulary of terms, if those terms are not already defined. It is considered best practice, to re-use existing vocabularies. For instance, `schema.org` defines a `Person`, so one need not redefine it, but one may choose to extend `Person` to a specific agent, in this case, a `Teacher`.
-2. Understanding how to call the OpenSaber APIs.
-3. Configuring a validator which uses the vocabulary to validate user input.
-4. Installing and configuring OpenSaber runtime (software).
+This document shows how a new domain, in this case, teacher domain is enabled using OpenSABER. The following are the typical steps an adopter has to do:
 
-Let's take the example of starting from scratch and enabling the `Teacher` use case and installing OpenSaber as the DIKSHA Teacher Registry.
+
+Details on modeling the data can be found here and details on modeling validation for Registry can be found [here](https://github.com/project-sunbird/open-saber/wiki/Creating-and-Modelling-Validations).
+
+
+1. Creating a new RDF vocabulary of terms, if those terms are not already defined. It is considered best practice, to re-use existing vocabularies. For instance, `schema.org` defines a `Person`, so one need not redefine it, but one may choose to extend `Person` to a specific agent, in this case, a `Teacher`.
+2. Understanding how to call the OpenSABER APIs.
+3. Configuring a validator which uses the vocabulary to validate user input.
+4. Installing and configuring OpenSABER runtime (software).
+
+Let's take the example of starting from scratch and enabling the `Teacher` use case and installing OpenSABER as the DIKSHA Teacher Registry.
 
 # Progression
 
@@ -20,11 +25,11 @@ ID 456IHO&78 is a Teacher, her name is Lakshmi and she is a PGT.
 ```
 This can be represented in RDF (here, Turtle) as
 ```
-opensaber:456IHO&78 a opensaber:Teacher ;
+OpenSABER:456IHO&78 a OpenSABER:Teacher ;
                     schema:name "Lakshmi" ;
-                    opensaber:teacherTitle opensaber:PGT .
+                    OpenSABER:teacherTitle OpenSABER:PGT .
 ```
-You can see that `opensaber:456IHO&78` is the subject and there are 3 predicates - `a` denoting type, `schema:name` denoting name and `opensaber:teacherTitle` denoting a property which in one out of PGT, TGT and lets say PRT.
+You can see that `OpenSABER:456IHO&78` is the subject and there are 3 predicates - `a` denoting type, `schema:name` denoting name and `OpenSABER:teacherTitle` denoting a property which in one out of PGT, TGT and lets say PRT.
 
 `schema:name` is a short form for [http:\\schema.org\name](http:\\schema.org\name). Everything is namespaced, so one can pick and choose properties and classes from any vocabulary which suits the domain definition. 
 
@@ -34,72 +39,72 @@ So, if we are starting from scratch, `schema.org` does not have the concept of a
 
 So, the `Teacher` RDF if it has to extend from `Person` would look like
 ``` json
-opensaber:Teacher a rdfs:Class ;
+OpenSABER:Teacher a rdfs:Class ;
     rdfs:label "Teacher" ;
-    schema:isPartOf <http://teacher.pending.opensaber.io> ;
+    schema:isPartOf <http://teacher.pending.OpenSABER.io> ;
     rdfs:comment "A Teacher." ;
     rdfs:subClassOf schema:Person .
 ```
 and lets say we need a new property called `teacherTitle` which is an Enumeration, like PRT, TGT, PGT, etc, all of which are actually instances of the Enumeration. So, the following is how you would create an Enumeration and list out the values of an Enumeration:
 ``` json
-opensaber:TeacherTitle a rdfs:Class ;
+OpenSABER:TeacherTitle a rdfs:Class ;
     rdfs:label "TeacherTitle" ;
     rdfs:comment "An enumeration of teacher titles." ;
     rdfs:subClassOf schema:Enumeration .
 
-opensaber:PGT a opensaber:TeacherTitle ;
+OpenSABER:PGT a OpenSABER:TeacherTitle ;
     rdfs:label "PGT" ;
     rdfs:comment "Post Graduate Teacher." .
 
-opensaber:TGT a opensaber:TeacherTitle ;
+OpenSABER:TGT a OpenSABER:TeacherTitle ;
     rdfs:label "TGT" ;
     rdfs:comment "Trained Graduate Teacher." .
 
-opensaber:PRT a opensaber:TeacherTitle ;
+OpenSABER:PRT a OpenSABER:TeacherTitle ;
     rdfs:label "PRT" ;
     rdfs:comment "Primary Teacher." .
 
-opensaber:TeacherOtherTitle a opensaber:TeacherTitle ;
+OpenSABER:TeacherOtherTitle a OpenSABER:TeacherTitle ;
     rdfs:label "TeacherOtherTitle" ;
     rdfs:comment "Other." .
 ```
-and we can now create a new property `opensaber:teacherTitle` which can now range into any `TeacherTitle`.
+and we can now create a new property `OpenSABER:teacherTitle` which can now range into any `TeacherTitle`.
 ```
-opensaber:teacherTitle a rdf:Property ;
+OpenSABER:teacherTitle a rdf:Property ;
     rdfs:label "teacherTitle" ;
-    schema:domainIncludes opensaber:Teacher ;
-    schema:rangeIncludes opensaber:TeacherTitle ;
+    schema:domainIncludes OpenSABER:Teacher ;
+    schema:rangeIncludes OpenSABER:TeacherTitle ;
     rdfs:comment "Title of a Teacher." .
 ```
 Putting everything together...
 ``` json
-@prefix opensaber: <http://opensaber.io/vocab/2018/01/> .
+@prefix OpenSABER: <http://OpenSABER.io/vocab/2018/01/> .
 @prefix schema: <http://schema.org/> .
-opensaber:Teacher a rdfs:Class ;
+OpenSABER:Teacher a rdfs:Class ;
     rdfs:label "Teacher" ;
-    schema:isPartOf <http://teacher.pending.opensaber.io> ;
+    schema:isPartOf <http://teacher.pending.OpenSABER.io> ;
     rdfs:comment "A Teacher." ;
     rdfs:subClassOf schema:Person .
-opensaber:TeacherTitle a rdfs:Class ;
+OpenSABER:TeacherTitle a rdfs:Class ;
     rdfs:label "TeacherTitle" ;
     rdfs:comment "An enumeration of teacher titles." ;
     rdfs:subClassOf schema:Enumeration .
-opensaber:PGT a opensaber:TeacherTitle ;
+OpenSABER:PGT a OpenSABER:TeacherTitle ;
     rdfs:label "PGT" ;
     rdfs:comment "Post Graduate Teacher." .
-opensaber:TGT a opensaber:TeacherTitle ;
+OpenSABER:TGT a OpenSABER:TeacherTitle ;
     rdfs:label "TGT" ;
     rdfs:comment "Trained Graduate Teacher." .
-opensaber:PRT a opensaber:TeacherTitle ;
+OpenSABER:PRT a OpenSABER:TeacherTitle ;
     rdfs:label "PRT" ;
     rdfs:comment "Primary Teacher." .
-opensaber:TeacherOtherTitle a opensaber:TeacherTitle ;
+OpenSABER:TeacherOtherTitle a OpenSABER:TeacherTitle ;
     rdfs:label "TeacherOtherTitle" ;
     rdfs:comment "Other." .
-opensaber:teacherTitle a rdf:Property ;
+OpenSABER:teacherTitle a rdf:Property ;
     rdfs:label "teacherTitle" ;
-    schema:domainIncludes opensaber:Teacher ;
-    schema:rangeIncludes opensaber:TeacherTitle ;
+    schema:domainIncludes OpenSABER:Teacher ;
+    schema:rangeIncludes OpenSABER:TeacherTitle ;
     rdfs:comment "Title of a Teacher." .
 ```
 We didn't have to define the `schema:name` property since it already defined by `schema.org`.
@@ -108,13 +113,13 @@ We didn't have to define the `schema:name` property since it already defined by 
 
 Vocabularies are never complete but the first iteration of `Teacher` and `Core` vocabularies are at [domains/](https://github.com/project-sunbird/open-saber/tree/master/domains). Go through the RDF files. RDF files are versioned, so if you make an edit in the RDF definitions, it is considered good practice to version the files.
 
-## Deploying OpenSaber
+## Deploying OpenSABER
 
-Read the [Installation Guide](https://github.com/project-sunbird/open-saber/wiki/Installation) for deploying OpenSaber. After deploying
+Read the [Installation Guide](https://github.com/project-sunbird/open-saber/wiki/Installation) for deploying OpenSABER. After deploying
 
-## Calling the OpenSaber APIs
+## Calling the OpenSABER APIs
 
-OpenSaber APIs can be used to perform CRUD operations on the various subjects of the same type. For instance, in a Teacher registry, the APIs are used to create, read, update or delete facts about a Teacher.
+OpenSABER APIs can be used to perform CRUD operations on the various subjects of the same type. For instance, in a Teacher registry, the APIs are used to create, read, update or delete facts about a Teacher.
 
 ### CREATE
 

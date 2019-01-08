@@ -1,4 +1,4 @@
-### **Open Saber API Examples**
+### **OpenSABER API Examples**
 
 #### Scenario 1: Adding a book in the registry
 

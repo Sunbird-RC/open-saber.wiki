@@ -1,6 +1,6 @@
 ## **Overview**
 
-OpenSaber is a trusted data store interface for managing profile data of users irrespective of underlying storage. User has provision to create, update, read, delete and search for profile data based on defined role against him.
+OpenSABER is a trusted data store interface for managing profile data of users irrespective of underlying storage. User has provision to create, update, read, delete and search for profile data based on defined role against him.
 
 ***
 
