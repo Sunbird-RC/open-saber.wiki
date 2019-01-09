@@ -15,6 +15,6 @@ To quickly understand these schema files in detail, we suggest you take a look a
 
 For more details, look at validation [specification](https://datatracker.ietf.org/doc/draft-handrews-json-schema-validation/)
 
-
+For a quick and easy schema generation, supply an example payload to this [online schema generator](http://jsonschema.net/) and it will create a rough schema for you.
 
 
