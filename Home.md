@@ -1,7 +1,7 @@
 Welcome to the world of building registries!
 
 ## Current release
-Release name/tag - 2.0.3 <br>
+Release name/tag - 2.0.2 <br>
 Status - Production <sub>(APIs stable; data model stable)</sub>
 
 ## Getting Started
