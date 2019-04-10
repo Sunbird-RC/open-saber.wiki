@@ -303,6 +303,31 @@ Default Accept - application/json
 }
 ```
 
+### 4. Delete
+
+This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
+
+```
+DELETE - /delete/<id>
+```
+
+**Response**
+```
+{
+  "id": "open-saber.registry.delete",
+  "ver": "1.0",
+  "ets": "",
+  "params": {
+    "resmsgid": "",
+    "msgid": "",
+    "err": "",
+    "status": "successful",
+    "errmsg": ""
+  },
+  "responseCode": "OK"
+}
+```
+
 ### 4. Search 
 
 ```
@@ -314,7 +339,7 @@ Default Accept - application/json
 **Request Body**
 ```
 {
-  "id": "open-saber.registry.create",
+  "id": "open-saber.registry.search",
   "ver": "1.0",
   "ets": "11234",
   "params": {
@@ -324,8 +349,7 @@ Default Accept - application/json
   },
   "request": {
     "Teacher": {
-      "gender": "GenderTypeCode-MALE"
-     
+      "gender": {"eq", "GenderTypeCode-MALE"}
     }
   }
 }
@@ -366,21 +390,11 @@ Default Accept - application/json
         "gender": "GenderTypeCode-MALE",
         "highestAcademicQualification": "AcademicQualificationTypeCode-PHD",
         "highestTeacherQualification": "TeacherQualificationTypeCode-MED",
-        "inServiceTeacherTrainingFromBRC": {
-          
-        },
-        "inServiceTeacherTrainingFromCRC": {
-          
-        },
-        "inServiceTeacherTrainingFromDIET": {
-          
-        },
-        "inServiceTeacherTrainingFromOthers": {
-          
-        },
-        "nonTeachingAssignmentsForAcademicCalendar": {
-          
-        },
+        "inServiceTeacherTrainingFromBRC": {},
+        "inServiceTeacherTrainingFromCRC": {},
+        "inServiceTeacherTrainingFromDIET": {},
+        "inServiceTeacherTrainingFromOthers": {},
+        "nonTeachingAssignmentsForAcademicCalendar": {},
         "serialNum": 3,
         "socialCategory": "SocialCategoryTypeCode-GENERAL",
         "teacherName": "Marvin Pande",
@@ -395,88 +409,171 @@ Default Accept - application/json
         "trainedinUseOfComputer": "YesNoCode-YES",
         "yearOfJoiningService": "2014"
       }
-    },
-    {
-      "Teacher": {
-        "basicProficiencyLevel": [
-          {
-            "proficiencyAcademicQualification": "AcademicQualificationTypeCode-SECONDARY",
-            "proficiencySubject": "SubjectCode-SOCIALSTUDIES"
-          },
-          {
-            "proficiencyAcademicQualification": "AcademicQualificationTypeCode-HIGHERSECONDARY",
-            "proficiencySubject": "SubjectCode-ENGLISH"
-          },
-          {
-            "proficiencyAcademicQualification": "AcademicQualificationTypeCode-PHD",
-            "proficiencySubject": "SubjectCode-MATH"
-          }
-        ],
-        "disabilityType": "DisabilityCode-NA",
-        "gender": "GenderTypeCode-MALE",
-        "highestAcademicQualification": "AcademicQualificationTypeCode-PHD",
-        "highestTeacherQualification": "TeacherQualificationTypeCode-MED",
-        "inServiceTeacherTrainingFromBRC": {
-          
-        },
-        "inServiceTeacherTrainingFromCRC": {
-          
-        },
-        "inServiceTeacherTrainingFromDIET": {
-          
-        },
-        "inServiceTeacherTrainingFromOthers": {
-          
-        },
-        "nonTeachingAssignmentsForAcademicCalendar": {
-          
-        },
-        "serialNum": 6,
-        "socialCategory": "SocialCategoryTypeCode-GENERAL",
-        "teacherName": "Marvin Pande",
-        "teachingRole": {
-          "appointedForSubjects": "SubjectCode-ENGLISH",
-          "appointmentType": "TeacherAppointmentTypeCode-REGULAR",
-          "classesTaught": "ClassTypeCode-SECONDARYANDHIGHERSECONDARY",
-          "mainSubjectsTaught": [
-            "teacher:SubjectCode-ENGLISH",
-            "teacher:SubjectCode-SOCIALSTUDIES"
-          ],
-          "teacherType": "TeacherTypeCode-HEAD"
-        },
-        "trainedForChildrenSpecialNeeds": "YesNoCode-YES",
-        "trainedinUseOfComputer": "YesNoCode-YES",
-        "yearOfJoiningService": "2014"
-      }
     }
-
   ]
 }
 ```
 
-### 5. Delete
-
-This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
-
-```
-DELETE - /delete/<id>
-```
-
-**Response**
+#### Generic search payload
 ```
 {
-  "id": "open-saber.registry.delete",
+  "id": "open-saber.registry.search",
   "ver": "1.0",
-  "ets": "",
+  "ets": "11234",
   "params": {
-    "resmsgid": "",
-    "msgid": "",
-    "err": "",
-    "status": "successful",
-    "errmsg": ""
+    "did": "",
+    "key": "",
+    "msgid": ""
   },
-  "responseCode": "OK"
+  "request": {
+    "entityType": [root1....rootN],
+    "filters": {
+      "field 1": {"operator1":"value1"},
+      "field 2": {"operator2":"value2"}  	
+    }
+   "limit": N, 
+   "offset" : n
+  }
 }
 ```
+where <br>
+> root: the subject being searched for <br>
+> field: property to filter <br>
+> operator: one of above string or numeric operator as given below <br>
+> limit: the number of search results that could be returned. Default and max is 100 (can be changed in application configuration) <br>
+> offset: the particular page number of the search result <br>
+
+Note: The fields are 'and'ed together in search. The search result would satisfy all the field conditions.
+
+**Operators**
+
+**String operators supported**
+
+* "contains" → String match, contains
+* "startsWith" → String match, starts with
+* "endsWith" → String match, ends with
+* "notContains" → negation of contains
+* "notStartsWith" → negation of startsWith
+* "notEndsWith" → negation of endsWith
+* “queryString”  → free text search (not available Native search) 
+
+**Other operators supported**
+
+* "eq" or "=" → equal to
+* "neq" or "!=" → not equals
+* "gte" or ">=" → Greater than or equals
+* "gt" or ">" → Greater than
+* "lte" or "<=" →  Less than or equals
+* "lt" or "<" →  Less than
+* "between [low, high]" or "range" [low, high] → where low <= result < high
+* "or [val 1, val 2, val 3,..., val n] " → values belongs to one of the given
+
+**Examples:**
+
+**Find a teacher with serialNumber equal to 1**
+
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+  
+   "entityType": ["Teacher"],
+    "filters": {
+      "serialNum": {"eq":1} 	
+    }
+  }
+}
+```
+
+**Find all Teachers with property serialNum in range [1-2]**
+
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+   "entityType": ["Teacher"],
+    "filters": {
+      "serialNum": {"range":[1,2]} 	
+    }
+  }
+}
+```
+
+**Find all Teachers with property teacherName as "Mahir" or "Jash"**
+
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  }
+  "request": {
+ "entityType": ["Teacher"],
+    "filters": {
+      "teacherName": {"or":["Mahir","Jash"]} 	
+    }
+  }
+} 
+```
+
+**Find 10 Teacher records**
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+   "entityType": ["Teacher"],
+    "filters": {
+      
+    },
+    "limit":10,
+    "offset":0
+  }
+}
+```
+
+**Find free text for Marvin Pande**
+
+```
+{
+  "id": "open-saber.registry.search",
+  "ver": "1.0",
+  "ets": "11234",
+  "params": {
+    "did": "",
+    "key": "",
+    "msgid": ""
+  },
+  "request": {
+   "entityType": ["Teacher"],
+    "queries": "Marvin Pande"
+  }
+}
+```
+
 
 
