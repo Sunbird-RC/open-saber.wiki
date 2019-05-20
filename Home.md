@@ -20,7 +20,7 @@ Status - Production <sub>(APIs stable; data model stable)</sub>
 * **Release 1.0.0** - _2018-09-28 Digital signature support and first cut of API's using JSON-LD published._
 
 ## Announcements
-In the next release, the following are being revisited or additionally supported:
+In the future releases, the following are being revisited or additionally supported:
 * Store the schema in the database <br>
 _We understand that schema must or would evolve. OpenSABER will take a copy of the schema to support and track its variation._
 * Full support for JSON-LD <br>
