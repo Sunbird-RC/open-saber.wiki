@@ -1,5 +1,4 @@
-## APIs with JSON support
-**From release 1.1.0 only.**
+**From release 1.1.0 only, json payloads were supported.**
 
 Table of Contents
 =================
@@ -200,7 +199,8 @@ OR for nested record-
 }
 ```
 ### Read
-This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
+This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist. Optionally, you could add a view-template id (static) or view-template json (dynamic).
+
 ```
 POST - /read,  
 Accept - application/json or application/ld+json 
@@ -309,6 +309,39 @@ Default Accept - application/json
 }
 ```
 
+#### Example with static view template
+```
+"request": {
+    "Teacher": {
+        "osid": "1-80953674-4b2a-411c-b3c6-ccccf67cac74"
+    },
+    "viewTemplateId": "6245495a-4525-11ea-b77f-2e728ce88125.json"
+}
+```
+
+#### Example with dynamic view template
+```
+"request": {
+    "Teacher": {
+        "osid": "1-80953674-4b2a-411c-b3c6-ccccf67cac74"
+    },
+    "viewTemplate": {
+        "fields": [
+            {
+                "name": "name",
+                "title": "FullName"
+            },
+            {
+                "name": "gender",
+                "display": true
+            }
+        ]
+    }
+}
+
+```
+
+
 ### Delete
 
 This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
@@ -335,6 +368,7 @@ DELETE - /delete/<id>
 ```
 
 ### Search
+Search can also take in a view-template input, like the Read API with a difference - Private fields that are encrypted and stored will not be seen decrypted in the search results. 
 #### Generic search payload
 ```
 {
