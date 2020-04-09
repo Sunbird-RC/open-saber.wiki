@@ -1,8 +1,16 @@
 ## APIs with JSON support
 **From release 1.1.0 only.**
 
-### 1. Create
+Table of Contents
+=================
+* [1. Create](#create)
+* [2. Update](#update)
+* [3. Read](#read)
+* [4. Delete](#delete)
+* [5. Search](#search)
+     * [Generic search payload](#generic-search-payload)
 
+### Create
 This creates a new record in the registry.
 
 ```
@@ -118,8 +126,7 @@ Content Type - application/json
 }
 ```
 
-### 2. Update
-
+### Update
 This updates an existing record in the registry. Only properties of existing records can be updated via this API. The API will generate an error response if a valid identifier (@id) for the record or the nested records is not sent. These valid identifiers must be existing in database.
 ```
 POST - /update,  
@@ -192,8 +199,7 @@ OR for nested record-
     "responseCode": "OK"
 }
 ```
-### 3. Read
-
+### Read
 This can be used to read an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
 ```
 POST - /read,  
@@ -303,7 +309,7 @@ Default Accept - application/json
 }
 ```
 
-### 4. Delete
+### Delete
 
 This can be used to remove an entity from the database, the url path variable id specifies the entity id in the database. The API will generate an error response if the record or the entity does not exist.
 
@@ -328,7 +334,7 @@ DELETE - /delete/<id>
 }
 ```
 
-### 4. Search
+### Search
 #### Generic search payload
 ```
 {
