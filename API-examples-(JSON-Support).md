@@ -120,7 +120,9 @@ Content Type - application/json
     },
     "responseCode": "OK",
     "result": {
-        "entity": "http://localhost:8080/……-adfe-00badaa25097"
+        "Teacher": {
+            "@id":"32f440cc-13a7-4b5e-915c-4272586a3572"
+         }
     }
 }
 ```
@@ -219,7 +221,7 @@ Default Accept - application/json
   },
   "request": {
       "Teacher":{
-        "osid": "9c7a6bf3-d39a-4016-a635-74cb4aa3cb7c",
+        "@id": "9c7a6bf3-d39a-4016-a635-74cb4aa3cb7c",
         "includeSignatures": true
       }
   }
