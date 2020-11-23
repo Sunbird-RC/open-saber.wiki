@@ -218,8 +218,10 @@ Default Accept - application/json
     "msgid": ""
   },
   "request": {
-      "id": "9c7a6bf3-d39a-4016-a635-74cb4aa3cb7c",
-      "includeSignatures": true
+      "Teacher":{
+        "osid": "9c7a6bf3-d39a-4016-a635-74cb4aa3cb7c",
+        "includeSignatures": true
+      }
   }
 }
 ```
